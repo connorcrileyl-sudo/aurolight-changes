@@ -72,3 +72,25 @@ first. The exact values are in `changes.css`.
 - Text people can read over the sky picture: contrast of 4.5 to 1 or more.
 - Lines of about 80 characters at most, and very long pages split up.
 - Check computer, tablet and phone every time.
+
+### Different on purpose
+
+Not everything should get the same white and the same edge. These differences
+are deliberate, so please keep them:
+
+- **Big things are softer than small things.** The same white or green looks
+  stronger on a big box than on a small button.
+- **White depends on what is behind it.** White stands out more on the plain
+  cream pages than over the sky.
+
+| What | White | Edge (all 1.5px) |
+| --- | --- | --- |
+| Buttons | 68% | full soft green |
+| Search boxes over the sky | 50% | full soft green |
+| Search, filters and sort on cream pages | 22% | full soft green |
+| Continue reading cards | 50% | same green at 65% |
+| Other cards | 68% | same green at 65% |
+| Pop-up menus | solid | |
+
+Write these down as named levels with a reason, not as one value for all.
+Matching means the same kind of thing looks the same on every page.

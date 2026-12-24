@@ -45,4 +45,6 @@ Everything here is for light mode. Dark mode was not touched.
 
 New suggestions will be added here, newest first.
 
+- **24 December 2026:** softer white on the cream pages, and a note on which
+  differences are on purpose.
 - **24 December 2026:** first version.
