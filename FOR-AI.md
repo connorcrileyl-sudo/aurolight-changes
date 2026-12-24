@@ -1,0 +1,60 @@
+# For the AI working on AuroLight
+
+There is no design system yet. Your job is to help the team make their own.
+Read `CHANGES.md` for every suggestion and why, and `changes.css` for values.
+
+## Your job
+
+1. **Read the AuroLight code first.** Do not change anything yet. Find where colours,
+   text sizes, buttons, cards, search boxes, page tabs, menus and page
+   layouts are defined, and list what is repeated or slightly different.
+2. **Compare it with `CHANGES.md`.** It was made from the live
+   website, not from the code, so trust the code when they disagree about
+   what exists. Tell the team about anything that doesn’t fit.
+3. **Show the team a short plan** and ask which changes they want.
+   Nothing here is decided yet.
+4. **Then write the design system in the AuroLight code:** one short rules file, the
+   values as shared variables, and one shared component for each thing
+   (button, card, search box, tabs, menu, empty page).
+5. **Point your own instructions file at it** (for example AGENTS.md or
+   CLAUDE.md), so every new page or card starts from it.
+6. **Move pages over one at a time,** on a branch, checking computer, tablet
+   and phone each time.
+
+`changes.css` was laid over the live site, so it matches built class names
+loosely and uses `!important`. Use it to see the exact values. Don’t paste it
+in. Move the values into the real components.
+
+## Who made this
+
+One web designer who lives in Nepal. Not part of the AuroLight team.
+
+These are suggestions from someone who cares about the work. The team decides.
+
+## Why these changes
+
+- **The main reason:** the same thing looks different from page to page. On
+  12 pages there were 9 sizes of card title and 9 button heights.
+- **Older readers:** much of the text was very small, so it is all a little
+  larger.
+- **Easy to see:** buttons and edges almost vanished over the sky picture.
+- **Calm:** fewer things jump, slide, grow or cast heavy shadows.
+- **Easy to use:** things look clickable, line up, and stay where they were.
+- **Shorter pages and lines:** the Timeline was about 140 screens long, and
+  lines of text ran up to 150 characters.
+- **Not pushed:** how much green to use is the team’s call. The way books move
+  is only the designer’s taste.
+
+## Basic starting points
+
+These are not a design system, only ideas for one. What the
+team wants comes first. The exact values are in `changes.css`.
+
+- One short list of text sizes, with nothing under 14px.
+- One button, one card, one search box, used on every page.
+- One set of colours, with one look for “pointed at” and one for “picked”.
+- One speed for everything that moves, and nothing that grows or jumps.
+- Text people can read over the sky picture: contrast of 4.5 to 1 or more.
+- Lines of about 80 characters at most, and very long pages split up.
+- Check computer, tablet, phone and dark mode. These changes only cover light
+  mode.

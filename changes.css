@@ -1,0 +1,1509 @@
+/* TYPE SCALE, slightly large on purpose (older readers):
+   14 small print, 15 details, 16 buttons and controls, 17 reading,
+   19 card titles, 21, 24 section titles, 28 page titles. */
+/* AuroLight eLibrary - suggested tweaks (light mode, desktop).
+   Written as an override on the live site, so it matches the built
+   class names loosely and uses !important. In the real source, move
+   these values into the component styles and drop the !important. */
+
+:root {
+  --ease-soft: cubic-bezier(.22, .8, .3, 1);
+  --edge: var(--border);
+  --edge-soft: var(--border);
+  --edge-hover: var(--action);
+  --hover-fill: var(--sage-hover);
+  --control: var(--surface);
+}
+html:root[data-theme=light] {
+  --edge: #cbe8da;
+  --edge-soft: color-mix(in srgb, #cbe8da 65%, transparent); /* cards and other big boxes */
+  --edge-hover: #a3d6bf;
+  --hover-fill: #f0faf5;
+  --control: rgb(255 255 255 / 68%); /* halfway between theirs (35%) and pure white */
+  --selection: #dcf2e7 !important;
+  --glass-selected: #e2f5ec !important;
+}
+
+/* 1. Active tab: flat line, no curled ends */
+main [class*=_collections_] > span:not([class*=_]) {
+  border: 0 !important;
+  border-bottom: 2px solid var(--action) !important;
+  border-radius: 0 !important;
+}
+
+/* 2. Controls: soft white, subtle mint edge */
+html body main button[class*=_myBookmarks_],
+html body main [class*=_trigger_],
+html body main [class*=_layoutToggle_],
+html body main label[class*=_search_] {
+  border: 1.5px solid var(--edge) !important;
+  background: var(--control) !important;
+  background-clip: padding-box !important;
+}
+
+/* 3. Search: normal width, soft glow, no sweeping line */
+html body main label[class*=_search_] {
+  flex: 0 1 520px !important;
+  width: 100% !important;
+  max-width: 520px !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+  padding-inline: 14px !important;
+  border-radius: 10px !important;
+}
+html body main label[class*=_search_]::before,
+html body main label[class*=_search_]::after { display: none !important; }
+html body main label[class*=_search_] input {
+  background: transparent !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+html body main label[class*=_search_]:hover {
+  border-color: var(--edge-hover) !important;
+}
+html body main label[class*=_search_]:focus-within {
+  border-color: #7fc2a6 !important;
+  box-shadow: 0 0 0 2px rgb(163 214 191 / 35%) !important;
+}
+
+/* 4. Continue reading: soft cards with the same thin mint edge as every
+   other card and button */
+html body main [class*=_toggle_]:not(:disabled),
+html body main [class*=_card_]:has(> [class*=_resume_]) {
+  background: var(--control) !important;
+  border: 1.5px solid var(--edge) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+html body main [class*=_toggle_]:not(:disabled):hover,
+html body main [class*=_card_]:has(> [class*=_resume_]):hover { border-color: var(--edge-hover) !important; }
+html body main [class*=_section_]:has([class*=_resume_]) [class*=_arrow_] { border-color: var(--edge) !important; }
+html body main [class*=_card_] > [class*=_resume_] {
+  background: transparent !important;
+}
+
+/* 5. One hover colour and one timing everywhere */
+html body main :is([class*=_myBookmarks_], [class*=_trigger_],
+  [class*=_toggle_], [class*=_remove_], [class*=_card_],
+  label[class*=_search_], [class*=_layoutToggle_] button,
+  [class*=_collections_] > button),
+html body [class*=_navItem_] {
+  transition: background-color .28s var(--ease-soft),
+    border-color .28s var(--ease-soft), color .28s var(--ease-soft),
+    box-shadow .28s var(--ease-soft) !important;
+}
+html body main :is(button[class*=_myBookmarks_], [class*=_trigger_],
+  [class*=_toggle_], [class*=_layoutToggle_] button,
+  [class*=_collections_] > button):hover:not(:disabled),
+html body main [class*=_card_]:has(> [class*=_resume_]):hover,
+html body [class*=_navItem_]:hover:not(:disabled) {
+  background: var(--hover-fill) !important;
+}
+html body main :is(button[class*=_myBookmarks_],
+  [class*=_trigger_]):hover:not(:disabled) {
+  border-color: var(--edge-hover) !important;
+}
+html body :is([class*=_layoutToggle_] button, [class*=_navItem_]):is(
+  [aria-pressed=true], [aria-current], [aria-checked=true]):hover {
+  background: var(--selection) !important;
+}
+
+/* 6. Books: plain hardcovers. No fake page edge, spine shine or shelf strip,
+   and a small light shadow (was 5px 8px 11px at 35%). On hover: a soft green
+   outline, a tiny lift and 4% brighter, no shadow. */
+html body main [class*=_openBook_] [class*=_cover_]::before,
+html body main [class*=_openBook_] [class*=_cover_]::after,
+html body main li[class*=_book_]::before {
+  display: none !important;
+}
+/* The site clips each book to its own box, which cut off the hover ring. */
+html body main li[class*=_book_]:not(#_) { content-visibility: visible !important; }
+html body main [class*=_openBook_] [class*=_cover_] {
+  --book-shadow: 1px 2px 4px -1px rgb(23 46 57 / 14%);
+}
+html body main [class*=_listView_] [class*=_cover_] { --book-shadow: none; }
+html body main [class*=_openBook_] [class*=_cover_]:not(#_) {
+  border-radius: 2px !important;
+  box-shadow: var(--book-shadow) !important;
+  filter: brightness(1) !important;
+  outline: 3px solid transparent !important;
+  outline-offset: 3px !important;
+  transform: none !important;
+  transition: outline-color .28s var(--ease-soft),
+    filter .28s var(--ease-soft), box-shadow .28s var(--ease-soft),
+    transform .28s var(--ease-soft) !important;
+}
+html body main [class*=_openBook_]:is(:hover, :focus-visible) [class*=_cover_]:not(#_, #_ #_) {
+  outline-color: #b7dfcd !important;
+  box-shadow: none !important;
+  filter: brightness(1.04) !important;
+  transform: translateY(-3px) !important;
+}
+html body main [class*=_listView_] [class*=_openBook_] [class*=_cover_]:not(#_, #_ #_) {
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body main [class*=_openBook_] [class*=_cover_]:not(#_, #_ #_) { transform: none !important; }
+}
+main [class*=_openBook_] strong { transition: color .28s var(--ease-soft); }
+main [class*=_openBook_]:hover strong { color: var(--action) !important; }
+
+/* 7. Continue reading: cards line up with the search box and heading */
+html body main [class*=_clip_]:has(> [class*=_carousel_]) {
+  margin-left: -4px !important;
+  padding-left: 4px !important;
+}
+html body main [class*=_carousel_]:has(> [class*=_rail_]) {
+  padding-left: 0 !important;
+  margin-left: -4px !important;
+}
+html body main [class*=_carousel_] > [class*=_rail_] {
+  scroll-padding-left: 4px !important;
+}
+html body main [class*=_carousel_]:has(> [class*=_rail_])
+  > button[class*=_left_] { left: 4px !important; }
+
+/* 8. Top right controls share one right edge and one height */
+@media (min-width: 1000px) {
+  html body main [class*=_toolsInner_] :has(> [class*=_trigger_]),
+  html body main [class*=_toolsInner_] [class*=_trigger_] {
+    flex-shrink: 0 !important;
+    width: 48px !important;
+    max-width: none !important;
+    height: 48px !important;
+  }
+}
+
+/* 9. Sidebar: the bar stays still, only the button under the mouse
+   lights up */
+html:root { --rail-hover: var(--sage-hover); }
+html:root[data-theme=light] { --rail-hover: #e9f6ef; }
+html body [class*=_sidebar_]:has([class*=_navItem_]):hover {
+  background: var(--canvas) !important;
+}
+html body [class*=_sidebar_]:has([class*=_navItem_])
+  :is([class*=_navItem_]:not([aria-current]), [class*=_profileRow_] button):hover:not(:disabled) {
+  background: var(--rail-hover) !important;
+  --badge-ring: var(--rail-hover) !important;
+}
+
+/* 10. Expand button: a sidebar icon instead of a hamburger, with the
+   same size and hover as the buttons below it.
+   Icon: Lucide "panel-left-open" (ISC licence). */
+html body button[class*=_collapsedToggle_] {
+  box-sizing: border-box !important;
+  width: 47px !important;
+  height: 48px !important;
+  margin: -2px !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+}
+html body button[class*=_collapsedToggle_] > svg { display: none !important; }
+html body button[class*=_collapsedToggle_]::before {
+  content: "" !important;
+  position: static !important;
+  flex: none !important;
+  width: 22px !important;
+  height: 22px !important;
+  opacity: 1 !important;
+  background: currentColor !important;
+  -webkit-mask: var(--icon-expand) center / contain no-repeat !important;
+  mask: var(--icon-expand) center / contain no-repeat !important;
+}
+html:root {
+  --icon-expand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Cpath d='M9 3v18M14 9l3 3-3 3'/%3E%3C/svg%3E");
+}
+html body button[class*=_collapsedToggle_]:hover {
+  background: var(--rail-hover) !important;
+  color: var(--action) !important;
+}
+
+/* 11. Softer shadows everywhere, and no second heavy shadow under the
+   main page search box while it has the cursor */
+html:root[data-theme=light] {
+  --result-shadow: rgb(23 46 57 / 5%) !important;
+  --lg-card-shadow: 0 8px 24px -12px rgb(23 46 57 / 12%),
+    0 1px 3px rgb(23 46 57 / 5%),
+    inset 0 1px 0 rgb(255 255 255 / 92%) !important;
+  --lv-shadow: 0 12px 36px -16px rgb(16 28 36 / 18%),
+    0 2px 8px rgb(16 28 36 / 6%) !important;
+}
+html[data-theme=light] body [class*=_welcome_] [data-query-row][class*=_queryBox_] {
+  box-shadow: 0 2px 10px rgb(23 46 57 / 5%),
+    0 1px 2px rgb(23 46 57 / 4%) !important;
+}
+html[data-theme=light] body [class*=_welcome_] [data-query-row][class*=_queryBox_]::before {
+  box-shadow: 0 0 0 2px rgb(163 214 191 / 35%) !important;
+}
+
+/* 12. Empty Bookmarks page: bigger text, more room, brand green */
+html body main [class*=_empty_]:has(> h2):has(> button) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  margin-top: clamp(24px, 10vh, 96px) !important;
+}
+html body main [class*=_empty_]:has(> button) > h2 {
+  margin: 16px 0 0 !important;
+  font-size: calc(28px * var(--foundation-font-scale, 1)) !important;
+  line-height: 1.25 !important;
+}
+html body main [class*=_empty_]:has(> h2):has(> button) > p {
+  margin: 12px 0 0 !important;
+  font-size: calc(17px * var(--foundation-font-scale, 1)) !important;
+  line-height: 1.6 !important;
+}
+html body main [class*=_empty_]:has(> h2) > button {
+  margin: 24px 0 0 !important;
+  min-height: 48px !important;
+  padding: 0 24px !important;
+  border: 1.5px solid var(--edge) !important;
+  border-radius: 999px !important;
+  background: var(--control) !important;
+  color: var(--action) !important;
+  font-size: calc(16px * var(--foundation-font-scale, 1)) !important;
+  font-weight: 600 !important;
+  transition: background-color .28s var(--ease-soft),
+    border-color .28s var(--ease-soft) !important;
+}
+html body main [class*=_empty_]:has(> h2) > button:hover {
+  border-color: var(--edge-hover) !important;
+  background: var(--hover-fill) !important;
+}
+
+/* 13. Every page: flat line under the active tab or title, and the same
+   search box as the eLibrary */
+html body main h1,
+html body main [class*=abs_] > span:not([class*=_]),
+html body main [class*=abs_] > button[aria-selected=true] {
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+html body main [class*=_searchRow_] > label[class*=_search_] {
+  border: 1.5px solid var(--edge) !important;
+  background: var(--control) !important;
+  transition: border-color .28s var(--ease-soft),
+    box-shadow .28s var(--ease-soft) !important;
+}
+
+/* 14. My Space, narrower windows: the small tabs get their own line, so
+   neither set of tabs is cut off. An open sidebar takes 208px, hence
+   the second rule. */
+@media (min-width: 901px) and (max-width: 1240px) {
+  html body main [class*=_topRow_]:has(> [class*=_topRight_] > [class*=_topSubTabs_] > *) {
+    flex-wrap: wrap !important;
+  }
+  html body main [class*=_topRow_] > [class*=_topRight_]:has(> [class*=_topSubTabs_] > *) {
+    display: contents !important;
+  }
+  html body main [class*=_topRight_] > [class*=_topActions_] {
+    order: 1;
+    margin-left: auto;
+  }
+  html body main [class*=_topRight_] > [class*=_topSubTabs_] {
+    order: 2;
+    flex: 0 0 100% !important;
+  }
+}
+@media (min-width: 1241px) and (max-width: 1450px) {
+  html body [data-sidebar-expanded] main [class*=_topRow_]:has(> [class*=_topRight_] > [class*=_topSubTabs_] > *) {
+    flex-wrap: wrap !important;
+  }
+  html body [data-sidebar-expanded] main [class*=_topRow_] > [class*=_topRight_]:has(> [class*=_topSubTabs_] > *) {
+    display: contents !important;
+  }
+  html body [data-sidebar-expanded] main [class*=_topRight_] > [class*=_topActions_] {
+    order: 1;
+    margin-left: auto;
+  }
+  html body [data-sidebar-expanded] main [class*=_topRight_] > [class*=_topSubTabs_] {
+    order: 2;
+    flex: 0 0 100% !important;
+  }
+}
+
+/* 15. Empty pages: a bigger, green icon with a lighter line */
+html body main [class*=mpty]:has(> :is(h2, h3)) > svg {
+  width: 64px !important;
+  height: 64px !important;
+  color: var(--action) !important;
+  stroke-width: 1.15 !important;
+}
+html body main [class*=mpty]:has(> svg) > :is(h2, h3) {
+  color: var(--action) !important;
+}
+
+/* 16. Filters: real boxes that line up with their labels, all on one
+   line when there is room */
+html body main [class*=_filtersGrid_] {
+  gap: 16px !important;
+}
+html body main [class*=_filtersGrid_] > div:has(> button[class*=_trigger_]) {
+  flex: 1 1 110px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 260px !important;
+}
+html body main [class*=_filtersGrid_] button[class*=_trigger_] {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 44px !important;
+  padding: 0 12px !important;
+  border: 1.5px solid var(--edge) !important;
+  border-radius: 10px !important;
+  background: var(--control) !important;
+  font-size: calc(16px * var(--foundation-font-scale, 1)) !important;
+  transition: background-color .28s var(--ease-soft),
+    border-color .28s var(--ease-soft) !important;
+}
+html body main [class*=_filtersGrid_] button[class*=_trigger_]:is(:hover, [aria-expanded=true], [open] > summary) {
+  border-color: var(--edge-hover) !important;
+  background: var(--hover-fill) !important;
+}
+html body main [class*=_filtersGrid_] label[class*=_label_] {
+  gap: 8px !important;
+  margin-bottom: 8px !important;
+  color: var(--action) !important;
+  font-size: calc(16px * var(--foundation-font-scale, 1)) !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+}
+html body main [class*=_filtersGrid_] label[class*=_label_] > svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* 17. Sort and filter buttons: white like the eLibrary ones, filled
+   only while they are open */
+html body main [class*=_searchRow_] :is(button[class*=_filterToggle_], button[class*=_trigger_]) {
+  box-sizing: border-box !important;
+  flex: 0 0 48px !important;
+  width: 48px !important;
+  height: 48px !important;
+  border: 1.5px solid var(--edge) !important;
+  background: var(--control) !important;
+  background-clip: padding-box !important;
+  transition: background-color .28s var(--ease-soft),
+    border-color .28s var(--ease-soft) !important;
+}
+html body main [class*=_searchRow_] :is([class*=_filterToggle_], [class*=_trigger_]):hover {
+  border-color: var(--edge-hover) !important;
+  background: var(--hover-fill) !important;
+}
+html body main [class*=_searchRow_] :is(button[class*=_filterToggle_], button[class*=_trigger_])[aria-expanded=true] {
+  border-color: var(--edge-hover) !important;
+  background: var(--selection) !important;
+}
+html body main [class*=_searchRow_] [class*=_actions_] :has(> button[class*=_trigger_]) {
+  width: 48px !important;
+  height: 48px !important;
+}
+
+/* 18. Filters are always there on desktop, so no button to open them */
+@media (min-width: 901px) {
+  html body main [class*=_searchRow_] button[class*=_filterToggle_] {
+    display: none !important;
+  }
+  html body main [class*=_filtersReveal_] {
+    grid-template-rows: 1fr !important;
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transition: none !important;
+  }
+  html body main [class*=_filtersReveal_] > [class*=_filtersClip_] {
+    overflow: visible !important;
+  }
+}
+
+/* 19. Search and Ask Olier: the same box in the same place */
+html[data-theme=light] body main [class*=_composerDock_] form[class*=_composer_] {
+  border-color: transparent !important;
+  box-shadow: 0 2px 10px rgb(23 46 57 / 5%),
+    0 1px 2px rgb(23 46 57 / 4%) !important;
+  transition: box-shadow .28s var(--ease-soft) !important;
+}
+html[data-theme=light] body main [class*=_composerDock_] form[class*=_composer_]::before,
+html[data-theme=light] body main [class*=_composerDock_] form[class*=_composer_]::after {
+  box-shadow: none !important;
+}
+html[data-theme=light] body main [class*=_composerDock_] form[class*=_composer_]:focus-within {
+  box-shadow: 0 0 0 2px rgb(163 214 191 / 35%),
+    0 2px 10px rgb(23 46 57 / 5%) !important;
+}
+@media (min-width: 901px) {
+  html body main [class*=_welcome_] [data-query-row][class*=_queryBox_],
+  html body main [class*=_composerDock_] form[class*=_composer_] {
+    box-sizing: border-box !important;
+    min-height: 68px !important;
+    padding: 6px 10px !important;
+  }
+  html body main [class*=_welcome_] [data-query-row][class*=_queryBox_] {
+    padding-left: 22px !important;
+  }
+  html body main [class*=_welcome_] [data-query-row] textarea {
+    margin-left: 10px !important;
+  }
+  html body main [class*=_welcome_] button[class*=_mode_],
+  html body main [class*=_composerDock_] button[class*=_researchModeTrigger_] {
+    font-size: calc(16px * var(--foundation-font-scale, 1)) !important;
+  }
+  html body main [class*=_composerDock_] form[class*=_composer_] {
+    height: auto !important;
+    padding-block: 5px !important;
+  }
+  html body main section[class*=_welcome_] {
+    padding-bottom: 70px !important;
+  }
+}
+
+/* 20. Open sidebar: a "close" icon instead of the pin.
+   Icon: Lucide "panel-left-close" (ISC licence). */
+html:root {
+  --icon-collapse: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Cpath d='M9 3v18M16 15l-3-3 3-3'/%3E%3C/svg%3E");
+}
+html body button[class*=_desktopToggle_]:not([class*=_collapsedToggle_]) {
+  border: 0 !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  color: var(--action) !important;
+}
+html body button[class*=_desktopToggle_]:not([class*=_collapsedToggle_]) > svg { display: none !important; }
+html body button[class*=_desktopToggle_]:not([class*=_collapsedToggle_])::before {
+  content: "" !important;
+  position: static !important;
+  flex: none !important;
+  width: 22px !important;
+  height: 22px !important;
+  opacity: 1 !important;
+  background: currentColor !important;
+  -webkit-mask: var(--icon-collapse) center / contain no-repeat !important;
+  mask: var(--icon-collapse) center / contain no-repeat !important;
+}
+html body button[class*=_desktopToggle_]:not([class*=_collapsedToggle_]):hover {
+  background: var(--rail-hover) !important;
+}
+
+/* 21. Logo text: big enough to read */
+@media (min-width: 901px) {
+  html body [class*=_floatingBrand_] [class*=_brand_] strong {
+    font-size: calc(28px * var(--foundation-font-scale, 1)) !important;
+    line-height: 1 !important;
+  }
+  html body [class*=_floatingBrand_] [class*=_brand_] small {
+    margin-top: 4px !important;
+    font-size: calc(14px * var(--foundation-font-scale, 1)) !important;
+    line-height: 1.2 !important;
+  }
+}
+
+/* 22. Sidebar words stay still on hover; only the colour changes. */
+html body :is([class*="_navItem_"], [class*="_navItem_"]:hover, [class*="_navItem_"]:active) {
+  transform: none !important;
+}
+
+/* 23. Open sidebar, narrower windows: tighter eLibrary tabs, so
+   "Mother's Agenda" is not cut off. */
+@media (min-width: 1000px) and (max-width: 1240px) {
+  html body [data-sidebar-expanded] main [class*=_collectionRow_] {
+    padding-right: 180px !important;
+  }
+  html body [data-sidebar-expanded] main [class*=_collections_] {
+    gap: 10px !important;
+  }
+}
+
+/* 24. Logo: no growing on hover. The word turns green and the round symbol
+   gets a soft mint ring; its own colours are not touched. */
+html body :is([class*=_brand_], [class*=_brand_]:hover, [class*=_brand_]:active) {
+  transform: none !important;
+}
+html body [class*=_brand_] strong {
+  transition: color .28s var(--ease-soft) !important;
+}
+html body [class*=_brand_]:hover strong {
+  color: var(--action) !important;
+}
+html body [class*=_brand_] > img {
+  border-radius: 50% !important;
+  outline: 3px solid transparent !important;
+  outline-offset: 2px !important;
+  transition: outline-color .28s var(--ease-soft) !important;
+}
+html body [class*=_brand_]:is(:hover, :focus-visible) > img {
+  outline-color: #b7dfcd !important;
+}
+
+/* 25. One hover rule for every button: not picked = light mint with green
+   text; picked = mint, one step deeper on hover. */
+html[data-theme=light], html[data-theme=light] body {
+  --sage-hover: #eff7f2 !important; /* was #e8efea, a greyish green */
+  --rail-hover: #eff7f2 !important;
+  --hover-fill: #eff7f2 !important;
+  --selection: #e0f1e7 !important;
+  --glass-selected: #e0f1e7 !important;
+  --picked-hover: #d4eade;
+}
+html body :is([class*=_mode_], [class*=_navItem_]):is([aria-pressed=true], [aria-current]):not(#_) {
+  color: var(--action) !important;
+}
+html body :is([class*=_mode_], [class*=_advancedToggle_], [class*=_recentTrigger_],
+  [class*=_researchModeTrigger_], [class*=_composerFooter_] button[class*=_button_],
+  [class*=_composerDock_] button[class*=_button_]:not([type=submit]),
+  [class*=_threadMenu_] > :is(button, summary), [class*=_glassButton_], [class*=_navItem_],
+  [class*=_profileRow_] button, [class*=_section_] > [class*=_heading_],
+  [class*=_layoutToggle_] button, [class*=_kbTabs_] button, [class*=_tabs_] button,
+  [class*=_noteKindTabs_] button, [class*=_noteTabMenu_] > button,
+  [class*=_collections_] > button, [class*=_sourceButton_], [class*=_copySource_],
+  [class*=_cardIconActions_] button, [class*=_flipToggle_], [class*=_starterToggle_],
+  [class*=_actionsMenu_] > :is(button, summary), [class*=_datePicker_] > summary,
+  [class*=_pagination_] button:not([aria-current])):not(#_, :disabled):hover {
+  background: var(--rail-hover) !important;
+  color: var(--action) !important;
+}
+html body :is([class*=_mode_], [class*=_navItem_], [class*=_layoutToggle_] button,
+  [class*=_glassButton_], [class*=_mediaButton_]):is([aria-pressed=true], [aria-current],
+  [aria-checked=true]):not(#_, #_ #_, :disabled):hover {
+  background: var(--picked-hover, var(--selection)) !important;
+  color: var(--action) !important;
+}
+
+/* 26. Small text raised: nothing under 14px except the little count. */
+@media (min-width: 901px) {
+  html body [class*=_navLabel_]:not(#_) {
+    font-size: calc(16px * var(--foundation-font-scale, 1)) !important;
+  }
+  html body [class*=_profileText_] strong:not(#_),
+  html body [class*=_recentTriggerLabel_]:not(#_),
+  html body [class*=_advancedToggle_]:not(#_),
+  html body [class*=_composerHint_] p:not(#_),
+  html body h2 > [class*=_toggle_] > span:not(#_),
+  html body [class*=_sourceText_]:not(#_),
+  html body [class*=_resultSummary_] p:not(#_),
+  html body [class*=_pagination_] button:not(#_),
+  html body [class*=_noteKindTabs_] button:not(#_) {
+    font-size: calc(16px * var(--foundation-font-scale, 1)) !important;
+  }
+  html body [class*=_profileText_] small:not(#_),
+  html body [class*=_brandText_] small:not(#_),
+  html body [class*=_section_] > [class*=_heading_]:not(#_),
+  html body [class*=_section_] > [class*=_empty_]:not(#_),
+  html body [class*=_resume_] span span:not(#_),
+  html body [class*=_collectionHeading_] > span:not(#_),
+  html body [class*=_bookMeta_]:not(#_),
+  html body [class*=_cardProgramme_] span:not(#_),
+  html body [class*=_cardDate_] span:not(#_),
+  html body [class*=_presenter_] span:not(#_) {
+    font-size: calc(15px * var(--foundation-font-scale, 1)) !important;
+  }
+  html body [class*=_recentTriggerCount_]:not(#_) {
+    font-size: calc(14px * var(--foundation-font-scale, 1)) !important;
+  }
+}
+
+/* 27. Page tabs: plain words side by side on one thin line. No boxes and no
+   fills. Picked = heavier green text and a thick green line; hover = green
+   text and a mint line. Outlines are only for buttons. */
+html body main :is([class*=_collections_], [class*=_kbTabs_], [class*=_tabs_]):has(> button[role=tab]):not(#_) {
+  box-sizing: border-box !important;
+  flex: 0 1 auto !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  gap: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: inset 0 -1px var(--border) !important;
+}
+html body main :is([class*=_collections_], [class*=_kbTabs_], [class*=_tabs_]) > button[role=tab]:not(#_, #_ #_) {
+  min-height: 52px !important;
+  padding: 10px 18px 7px !important;
+  border: 0 solid transparent !important;
+  border-bottom-width: 3px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: color .28s var(--ease-soft), border-color .28s var(--ease-soft) !important;
+}
+html body main :is([class*=_collections_], [class*=_kbTabs_], [class*=_tabs_]) > button[role=tab]:not(#_, #_ #_):hover {
+  color: var(--action) !important;
+  border-bottom-color: var(--edge-hover) !important;
+}
+html body main :is([class*=_collections_], [class*=_kbTabs_], [class*=_tabs_]) > button[role=tab][aria-selected=true]:not(#_, #_ #_) {
+  color: var(--action) !important;
+  -webkit-text-stroke: .35px currentColor; /* bolder without moving the text */
+  border-bottom-color: var(--action) !important;
+}
+html body main :is([class*=_collections_], [class*=_kbTabs_], [class*=_tabs_]) > [data-tab-line] { display: none !important; }
+
+/* 28. Search and Ask Olier boxes, Recent and "..." buttons: white with the
+   same mint edge as the eLibrary. */
+html body main [class*=_welcome_] [data-query-row][class*=_queryBox_]:not(#_),
+html body main [class*=_composerDock_] form[class*=_composer_]:not(#_),
+html body [class*=_recentTrigger_]:not(#_),
+html body [class*=_threadMenu_] > :is(button, summary):not(#_) {
+  border: 1.5px solid var(--edge) !important;
+  background-color: var(--control) !important;
+}
+html body main [class*=_welcome_] [data-query-row][class*=_queryBox_]:not(#_):focus-within,
+html body main [class*=_composerDock_] form[class*=_composer_]:not(#_):focus-within {
+  border-color: var(--edge-hover) !important;
+}
+html body :is([class*=_recentTrigger_], [class*=_threadMenu_] > :is(button, summary)):not(#_, #_ #_):is(:hover, [aria-expanded=true], [open] > summary) {
+  border-color: var(--edge-hover) !important;
+  background-color: var(--rail-hover) !important;
+}
+@media (min-width: 901px) {
+  html body main [class*=_welcome_] [data-query-row][class*=_queryBox_]:not(#_) {
+    padding: 4px 8px 4px 20px !important;
+  }
+  html body main [class*=_composerDock_] form[class*=_composer_]:not(#_) {
+    padding: 4px 8px !important;
+  }
+  html body main [class*=_composerHint_] {
+    margin-bottom: -4px !important; /* bigger text, box stays where it was */
+  }
+}
+
+/* 29. Cards and pictures stay still on hover. Only the title turns
+   green. Library books: see section 6. */
+html body :is([class*=_cardButton_] [class*=_cover_] img, [class*=_preview_], [class*=_preview_] img,
+  [class*=_videoCard_], [class*=_thumbnail_], [class*=_thumbnail_] img,
+  [class*=_imageCard_], [class*=_imageLink_] img, [class*=_groupCard_],
+  [class*=_subgroupCard_], [class*=_figureMedia_], [class*=_personCard_],
+  [class*=_companionCard_], [class*=_topicCard_], [class*=_topicCardWatermark_],
+  [class*=_seriesNavCard_], [class*=_talkStarterCard_], [class*=_olierCard_],
+  [class*=_card_], [class*=_row_]):not(#_) {
+  transform: none !important;
+}
+html body :is([class*=_cardButton_], [class*=_videoCard_], [class*=_imageCard_]) :is(h2, h3, h4, strong, [class*=_title_]) {
+  transition: color .28s var(--ease-soft) !important;
+}
+html body :is([class*=_cardButton_], [class*=_videoCard_], [class*=_imageCard_]):hover :is(h2, h3, h4, strong, [class*=_title_]) {
+  color: var(--action) !important;
+}
+
+/* 30. "..." menu: bigger text, a little tighter, same hover as other buttons. */
+html body [class*=_threadMenu_] > div:not(:has(> details[open], > [data-conversation-export] [role=menu])) {
+  width: min(246px, calc(100vw - 24px)) !important;
+  padding: 8px !important;
+  gap: 0 !important;
+  border: 1.5px solid var(--edge) !important;
+}
+html body [class*=_threadMenu_] > div :is([data-icon-control], [data-conversation-export] > button, details > summary) {
+  min-height: 45px !important;
+  padding-block: 8px !important;
+  font-size: calc(16px * var(--foundation-font-scale, 1)) !important;
+}
+html body [class*=_threadMenu_] > div :is([data-icon-control], [data-conversation-export] > button, details > summary):hover {
+  background: var(--rail-hover) !important;
+}
+html body [class*=_threadMenu_] > div [aria-label="Listen Olier"]::after {
+  content: "Listen to Olier" !important;
+}
+
+/* 31. My Space and Knowledge Bank: every button follows the one hover rule
+   (section 25), and the glass buttons get the same mint edge as elsewhere. */
+html body main [class*=_workspace_] :is(button, summary, a[href]):not(#_,
+  :disabled, [type=submit], [aria-selected=true], [aria-pressed=true],
+  [aria-current], [class*=_cardButton_], [class*=_preview_],
+  :has(img, h2, h3, [class*=_title_])):hover {
+  background: var(--rail-hover) !important;
+  color: var(--action) !important;
+}
+html body main [class*=_workspace_] [class*=ubTabs_] > button[aria-selected=true]:not(#_):hover,
+html body main [class*=_workspace_] [class*=_noteKindTabs_] > button[aria-selected=true]:not(#_):hover {
+  background: var(--rail-hover) !important;
+}
+html body main [class*=_workspace_] :is([class*=_glassButton_],
+  [class*=_primaryTopAction_], [class*=_spaceMenu_] > summary,
+  [class*=_noteTabMenu_] > summary):not(#_) {
+  border: 1.5px solid var(--edge) !important;
+  background-color: var(--control) !important;
+}
+html body main [class*=_workspace_] :is([class*=_glassButton_],
+  [class*=_primaryTopAction_], [class*=_spaceMenu_] > summary,
+  [class*=_noteTabMenu_] > summary):not(#_, #_ #_):is(:hover, [aria-pressed=true]) {
+  border-color: var(--edge-hover) !important;
+  background-color: var(--rail-hover) !important;
+}
+html body main label[class*=_search_]:not(#_):hover {
+  border-color: var(--edge-hover) !important;
+}
+html body main [class*=_workspace_] [class*=_pill_]:not(#_, #_ #_) {
+  border-color: var(--edge) !important;
+}
+html body main [class*=_workspace_] [class*=_pill_]:not(#_, #_ #_):hover {
+  border-color: var(--edge-hover) !important;
+}
+html body main [class*=_videoSearchOptions_] label {
+  cursor: pointer !important;
+  transition: color .28s var(--ease-soft) !important;
+}
+html body main [class*=_videoSearchOptions_] label:hover { color: var(--action) !important; }
+@media (min-width: 901px) {
+  html body main [class*=_workspace_] :is([class*=_pill_], [class*=_topicSelect_],
+    [class*=_videoSearchOptions_] label, [class*=_videoCard_] :is(p, small, span)):not(#_) {
+    font-size: calc(15px * var(--foundation-font-scale, 1)) !important;
+  }
+}
+
+/* 32. Knowledge Bank: the buttons stay in the top corner. On smaller windows
+   they shrink to icons (the site already does this on scroll), so all three
+   tabs fit. Pointing at an icon still shows its name. */
+@media (min-width: 901px) {
+  html body main [class*=_catalogueWorkspace_] [class*=_kbTopRow_]:not(#_) { padding-right: 460px !important; }
+}
+@media (min-width: 901px) and (max-width: 1439px) {
+  html body main [class*=_catalogueWorkspace_] [class*=_kbTopRow_]:not(#_) { padding-right: 164px !important; }
+  html body main [class*=_catalogueWorkspace_] [class*=_headerActions_] > [class*=_glassButton_]:not(#_, #_ #_) {
+    box-sizing: border-box !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    justify-content: center !important;
+  }
+  html body main [class*=_catalogueWorkspace_] [class*=_headerActions_] :is([class*=_visitLabel_],
+    [class*=_visitArrow_], [data-topics-label], [data-bookmark-label]):not(#_, #_ #_) {
+    max-width: 0 !important;
+    opacity: 0 !important;
+  }
+}
+/* Joined eLibrary tabs, open sidebar, narrow window: a little tighter. */
+@media (min-width: 901px) and (max-width: 1240px) {
+  html body [data-sidebar-expanded] main :is([class*=_collections_], [class*=_kbTabs_]) > button[role=tab]:not(#_, #_ #_) {
+    gap: 6px !important;
+    padding-inline: 8px !important;
+  }
+}
+/* From 1100px there is room to breathe. */
+@media (min-width: 1100px) and (max-width: 1240px) {
+  html body [data-sidebar-expanded] main :is([class*=_collections_], [class*=_kbTabs_]) > button[role=tab]:not(#_, #_ #_) {
+    gap: 8px !important;
+    padding-inline: 16px !important;
+  }
+}
+/* Words on the buttons again from 1440px, with slightly tighter tabs. */
+@media (min-width: 1440px) and (max-width: 1535px) {
+  html body main [class*=_catalogueWorkspace_] [class*=_kbTabs_] > button[role=tab]:not(#_, #_ #_) { padding-inline: 12px !important; }
+}
+/* Smallest computer windows, sidebar open: no icons in the tabs, and My
+   Bookmarks in the eLibrary is an icon too. */
+@media (min-width: 901px) and (max-width: 1023px) {
+  html body [data-sidebar-expanded] main [class*=_kbTabs_] > button[role=tab]:not(#_, #_ #_) { padding-inline: 6px !important; }
+  html body [data-sidebar-expanded] main [class*=_kbTabs_] > button[role=tab] svg { display: none !important; }
+  html body [data-sidebar-expanded] main [class*=_collectionRow_]:not(#_) { padding-right: 60px !important; }
+  html body [data-sidebar-expanded] main button[class*=_myBookmarks_]:not(#_, #_ #_) {
+    width: 44px !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+  html body [data-sidebar-expanded] main button[class*=_myBookmarks_] [data-bookmark-label]:not(#_) {
+    max-width: 0 !important;
+    opacity: 0 !important;
+  }
+}
+
+/* 33. One size per kind of title.
+   Empty page 28, section 24, card and book 19, buttons 16, small tabs 15. */
+@media (min-width: 901px) {
+  html body main [class*=_empty_]:not(#_) > h2 { font-size: calc(28px * var(--foundation-font-scale, 1)) !important; }
+  html body main [class*=_collectionHeading_]:not(#_) h2,
+  html body main [class*=_collectionHeading_]:not(#_) h2 > span,
+  html body main [class*=_context_] h2:not(#_) {
+    font-family: Georgia, serif !important;
+    font-size: calc(24px * var(--foundation-font-scale, 1)) !important;
+    font-weight: 400 !important;
+    line-height: 1.3 !important;
+  }
+  html body main [class*=_context_] p:not(#_) { font-size: calc(16px * var(--foundation-font-scale, 1)) !important; }
+  html body main [class*=_cardButton_] > [class*=_title_]:not(#_),
+  html body main [class*=_groupCopy_] strong:not(#_),
+  html body main [class*=_channelLink_] h3:not(#_),
+  html body main [class*=_openBook_] > strong:not(#_),
+  html body main [class*=_resume_] strong:not(#_),
+  html body main [class*=_videoCard_] [class*=_caption_] h3:not(#_),
+  html body main [class*=_timeline] [class*=_cardTitle_]:not(#_),
+  html body main [class*=_cardTextCol_] > [class*=_cardTitle_]:not(#_) {
+    font-size: calc(19px * var(--foundation-font-scale, 1)) !important;
+  }
+  /* Book covers and their columns grow as much as the titles (17 to 19), so
+     titles have the same room and don't wrap more. Not in the list view. */
+  html body main [class*=_books_]:not(#_):not([class*=_listView_], [class*=_listView_] *) {
+    grid-template-columns: repeat(auto-fill, minmax(157px, 1fr)) !important;
+  }
+  html body main [class*=_openBook_]:not([class*=_listView_] *) [class*=_cover_]:not(#_) {
+    width: 134px !important;
+    height: 192px !important;
+  }
+  html body main [class*=_openBook_]:not([class*=_listView_] *) > [class*=_bookStage_]:not(#_) { height: 216px !important; }
+  html body main li[class*=_book_]:not([class*=_listView_] *):not(#_)::before { top: 212px !important; }
+  html body main [data-collection=agenda] [class*=_openBook_]:not([class*=_listView_] *) [class*=_cover_]:not(#_) {
+    width: fit-content !important;
+  }
+  html body main [class*=_primaryTopAction_]:not(#_) span { font-size: calc(16px * var(--foundation-font-scale, 1)) !important; }
+  html body main [class*=ubTabs_] > button:not(#_) { font-size: calc(16px * var(--foundation-font-scale, 1)) !important; }
+  html body main :is([class*=_cardDesc_], [class*=_heroSubtitle_], [class*=_eraSubtitle_]):not(#_) {
+    font-size: calc(16px * var(--foundation-font-scale, 1)) !important;
+    line-height: 1.55 !important;
+    text-align: left !important;
+  }
+  html body main :is([class*=_heroSubtitle_], [class*=_eraSubtitle_]):not(#_) { text-align: center !important; }
+  html body main [class*=_quoteBodyText_]:not(#_) { font-size: calc(16px * var(--foundation-font-scale, 1)) !important; }
+}
+
+/* 34. The leftover greyish green is the same fresh mint everywhere. */
+html[data-theme=light], html[data-theme=light] body {
+  --sage: #eff7f2 !important; /* was #e8efea */
+  --lg-sage: #eff7f2 !important;
+  --lv-sage: #eff7f2 !important;
+  --note-sage: #eff7f2 !important;
+}
+
+/* 35. Buttons that were missing the mint edge, and white cards. */
+html body main :is([class*=_actionsMenu_] > summary, [class*=_datePicker_] > summary,
+  [class*=_timelineMenu_] > summary, [class*=_yearsTrigger_],
+  [class*=_headerActions_] details > summary, [class*=_detail] details[class*=enu_] > summary, [class*=_myBookmarks_],
+  [class*=_modeToggle_], [class*=_libraryLink_], [class*=_empty_] > button,
+  [class*=_topicsChip_]:not([aria-pressed=true])):not(#_) {
+  border: 1.5px solid var(--edge) !important;
+  background-color: var(--control) !important;
+}
+html body main :is([class*=_actionsMenu_] > summary, [class*=_datePicker_] > summary,
+  [class*=_timelineMenu_] > summary, [class*=_yearsTrigger_],
+  [class*=_headerActions_] details > summary, [class*=_detail] details[class*=enu_] > summary, [class*=_myBookmarks_],
+  [class*=_libraryLink_], [class*=_empty_] > button,
+  [class*=_topicsChip_]:not([aria-pressed=true])):not(#_, #_ #_):is(:hover, [aria-expanded=true]) {
+  border-color: var(--edge-hover) !important;
+  background-color: var(--rail-hover) !important;
+  color: var(--action) !important;
+}
+html body main :is([class*=_libraryLink_], [class*=_empty_] > button):not(#_) {
+  min-height: 48px !important;
+  margin-top: 24px !important;
+  padding: 0 24px !important;
+  border-radius: 999px !important;
+}
+html body main [class*=_modeToggle_] > button[aria-pressed=true]:not(#_) {
+  background: var(--glass-selected) !important;
+}
+html body main [class*=_cards_] > article[class*=_card_]:not(#_) {
+  border: 1px solid #cbe8da !important;
+  background: var(--control) !important;
+}
+
+html body main [class*=_topics] :is(label, div):has(> input[type=search]):not(#_),
+html body main [class*=_topicsSearch]:not(#_) {
+  border: 1.5px solid var(--edge) !important;
+  border-radius: 10px !important;
+  background: var(--control) !important;
+}
+html body main [class*=_topicsSearch]:not(#_)::after { display: none !important; }
+/* Daily Inspiration: icons and "View Quote" line up with the card. */
+@media (min-width: 901px) {
+  html body main [class*=_cardActionBar_]:not(#_) {
+    box-sizing: border-box !important;
+    max-width: min(100%, calc(max(64px, 100dvh - 280px) * 16 / 9 + 124px)) !important;
+    padding-inline: 62px !important;
+  }
+}
+
+/* Book reader: the same mint edge on its top buttons. */
+html body main :is([class*=_bookTitle_], [class*=_headerAction_], [class*=_menuToggle_]):not(#_) {
+  border: 1.5px solid var(--edge) !important;
+  background-color: var(--control) !important;
+}
+html body main :is([class*=_bookTitle_], [class*=_headerAction_], [class*=_menuToggle_]):not(#_, #_ #_):hover {
+  border-color: var(--edge-hover) !important;
+  background-color: var(--rail-hover) !important;
+}
+
+/* 36. Books line up with their titles and the heading above. */
+html body main [class*=_openBook_]:not(#_) { padding-inline: 0 !important; }
+html body main [class*=_bookStage_]:not(#_) { justify-content: flex-start !important; }
+html body main [class*=_bookStage_] > [class*=_cover_]:not(#_) { margin-inline: 0 auto !important; }
+
+/* 38. Phone: Match Words and Seek Meaning fill the search box, half each. */
+@media (max-width: 900px) {
+  html body main [class*=_searchActions_]:not(#_):has([class*=_modes_]) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    margin-left: -4px !important;
+  }
+  html body main [class*=_searchActions_]:not(#_) [class*=_modes_] {
+    display: flex !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    gap: 4px !important;
+  }
+  html body main [class*=_searchActions_]:not(#_) [class*=_modes_] > button[class*=_mode_] {
+    flex: 1 1 0 !important;
+    text-align: center !important;
+    font-size: 16px !important;
+  }
+}
+
+/* 39. My Space and Knowledge Bank: every card answers the mouse the same
+   way. Soft mint fill, green title, no new outline, nothing moves. */
+html body main [class*=_workspace_] :is(article[class*=_card_], article[class*=_channel_], [class*=_imageCard_]):not(#_) {
+  transition: background-color .28s var(--ease-soft) !important;
+}
+html body main [class*=_workspace_] :is(article[class*=_card_], article[class*=_channel_], [class*=_imageCard_]):not(#_):is(:hover, :focus-within) {
+  background: var(--rail-hover) !important;
+  border-color: #cbe8da !important;
+  box-shadow: none !important;
+}
+html body main [class*=_workspace_] :is(article[class*=_card_], article[class*=_channel_], [class*=_imageCard_]):not(#_):is(:hover, :focus-within)
+  :is(h2, h3, h4, strong, [class*=_title_]) {
+  color: var(--action) !important;
+}
+/* Channel tiles get the same white card and thin border as the others. */
+html body main [class*=_workspace_] article[class*=_channel_]:not(#_) {
+  border: 1px solid #cbe8da !important;
+  background-color: var(--control) !important;
+}
+html body main [class*=_workspace_] article[class*=_channel_]:not(#_, #_ #_):is(:hover, :focus-within) {
+  background-color: var(--rail-hover) !important;
+}
+
+html body main [class*=_workspace_] [class*=_cardBottom_]:not(#_) { padding-bottom: 10px !important; }
+
+/* 40. Daily Inspiration on phones: the words are part of the picture and
+   shrink with it. Here the card is taller, shows the art without words, and
+   the quote sits on it as large real text.
+   Needs code: set --daily-art to the picture the reader picked, use a light
+   text colour on the dark ones, and drop "inert" from the quote on phones. */
+@media (max-width: 600px) {
+  html body main [class*=_flipScene_]:not(#_) {
+    aspect-ratio: auto !important;
+    height: auto !important;
+    perspective: none !important;
+  }
+  html body main [class*=_flipInner_]:not(#_) {
+    height: auto !important;
+    transform: none !important;
+    transform-style: flat !important;
+  }
+  html body main [class*=_flipFront_]:not(#_) {
+    background: var(--daily-art, url("/assets/inspiration/lotus.webp")) 40% 100% / cover !important;
+  }
+  html body main [class*=_flipFront_]:not(#_) canvas { visibility: hidden !important; }
+  html body main [class*=_flipBack_]:not(#_) {
+    position: relative !important;
+    transform: none !important;
+    visibility: visible !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    min-height: calc((100vw - 24px) * 1.25) !important;
+    padding: 44px 26px 18px !important;
+    gap: 14px !important;
+    border: 0 !important;
+    background: none !important;
+    text-align: center !important;
+  }
+  html body main [class*=_flipBack_]:not(#_) blockquote {
+    margin: 0 !important;
+    font-size: calc(29px * var(--foundation-font-scale, 1)) !important;
+    line-height: 1.4 !important;
+    text-wrap: balance;
+  }
+  html body main [class*=_flipBack_]:not(#_) [class*=_sourceAuthor_] {
+    text-align: center !important;
+    font-size: calc(17px * var(--foundation-font-scale, 1)) !important;
+  }
+  html body main [class*=_flipBack_]:not(#_) [class*=_sourceCitation_] {
+    justify-content: center !important;
+    margin-top: auto !important;
+  }
+  html body main [class*=_flipBack_]:not(#_) [class*=_sourceButton_] {
+    background: rgb(255 253 247 / 90%) !important;
+  }
+  html body main [class*=_flipBack_]:not(#_) [class*=_sourceText_] {
+    font-size: calc(15px * var(--foundation-font-scale, 1)) !important;
+  }
+  html body main :is([class*=_flipBack_] > :is([class*=_sourceHeading_], [class*=_copySource_]), [class*=_flipToggle_], [class*=_flipBack_] [class*=_sourceCover_]):not(#_) {
+    display: none !important;
+  }
+}
+
+/* 41. People cards: the text wraps around and under the photo, so a narrow
+   window has no empty column, and no stretched gaps between words. */
+html body main article[class*=_personCard_]:not(#_) { display: flow-root !important; }
+html body main article[class*=_personCard_]:not(#_) > :is([class*=_portrait_], [class*=_portraitFallback_]) {
+  float: left !important;
+  margin: 4px 24px 12px 0 !important;
+}
+html body main article[class*=_personCard_]:not(#_) > [class*=_personBody_] { display: block !important; }
+html body main article[class*=_personCard_]:not(#_) strong { margin-bottom: 8px !important; }
+html body main article[class*=_personCard_]:not(#_) small {
+  text-align: left !important;
+  hyphens: manual !important;
+}
+html body main article[class*=_personCard_]:not(#_) [class*=_viewSource_] {
+  display: flex !important;
+  width: fit-content !important;
+  margin: 12px 0 0 auto !important;
+}
+@media (max-width: 600px) {
+  html body main article[class*=_personCard_]:not(#_) > :is([class*=_portrait_], [class*=_portraitFallback_]) {
+    width: 96px !important;
+    margin-right: 16px !important;
+  }
+}
+
+/* 42. Knowledge Bank articles, like the big blogs: one centred column with
+   larger text (about 80 characters a line, was about 150), and pictures a
+   little wider than the words. */
+@media (min-width: 901px) {
+  html body main article[class*=_resourcePage_]:has(> [class*=_articleBody_]):not(#_) {
+    max-width: 720px !important;
+    margin-inline: auto !important;
+  }
+  html body main [class*=_articleBody_] [class*=_articleContent_]:not(#_),
+  html body main [class*=_articleBody_] [class*=_articleContent_]:not(#_) > :is(p, ul, ol),
+  html body main [class*=_articleBody_] [class*=_articleContent_]:not(#_) blockquote p {
+    font-size: calc(19px * var(--foundation-font-scale, 1)) !important;
+    line-height: 1.7 !important;
+  }
+  html body main [class*=_articleBody_] [class*=_articleContent_] figure[class*=_figure_]:not(#_),
+  html body main [class*=_articleBody_]:not(#_) > aside {
+    float: none !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 36px 0 !important;
+  }
+}
+@media (min-width: 1360px) {
+  html body main [class*=_articleBody_] [class*=_articleContent_] figure[class*=_figure_]:not(#_) {
+    margin-inline: -90px !important;
+  }
+}
+
+/* 43. Book reader: a narrower page, about 85 characters a line (was 102). */
+@media (min-width: 1200px) {
+  html body main [class*=_reader_] article[class*=_prose_]:not(#_) {
+    box-sizing: border-box !important;
+    max-width: 924px !important;
+    margin-inline: auto !important;
+    padding-inline: 76px !important;
+  }
+}
+
+/* 44. Phone and tablet: the round icon buttons that had no edge now match
+   the ones beside them. */
+html body main :is(button[class*=_mobileSearchButton_], [class*=_notebookControls_] > button[class*=_searchButton_],
+  button[class*=_resourceMobileMenuTrigger_], button[aria-label="Explore Topics" i]):not(#_, #_ #_) {
+  border: 1.5px solid var(--edge) !important;
+  background-color: var(--control) !important;
+}
+html body main :is(button[class*=_mobileSearchButton_], [class*=_notebookControls_] > button[class*=_searchButton_],
+  button[class*=_resourceMobileMenuTrigger_], button[aria-label="Explore Topics" i]):not(#_, #_ #_):is(:hover, [aria-expanded=true]) {
+  border-color: var(--edge-hover) !important;
+  background-color: var(--rail-hover) !important;
+}
+
+/* 45. My Space, the row under the page tabs: one pill for all of them (All
+   notes, General notes, Images, Auroville and so on). White with a thin mint
+   edge, picked = filled. The line is only for the big page tabs. */
+html body main :is([class*=_noteKindTabs_], [class*=_subTabs_]):not(#_) { gap: 8px !important; }
+html body main :is([class*=_noteKindTabs_], [class*=_subTabs_]) > button:not(#_, #_ #_, #_ #_ #_),
+html body main [class*=_workspace_] [class*=_pill_]:not(article *):not(#_, #_ #_, #_ #_ #_) {
+  box-sizing: border-box !important;
+  min-height: 40px !important;
+  padding: 8px 15px !important;
+  border: 1px solid var(--edge) !important;
+  border-radius: 99px !important;
+  background: var(--control) !important;
+  box-shadow: none !important;
+  color: var(--action) !important;
+  font-size: calc(16px * var(--foundation-font-scale, 1)) !important;
+  font-weight: 500 !important;
+  transition: background-color .28s var(--ease-soft), border-color .28s var(--ease-soft) !important;
+}
+html body main :is([class*=_noteKindTabs_], [class*=_subTabs_]) > button:not(#_, #_ #_, #_ #_ #_):hover,
+html body main [class*=_workspace_] [class*=_pill_]:not(article *):not(#_, #_ #_, #_ #_ #_):hover {
+  border-color: var(--edge-hover) !important;
+  background: #eff7f2 !important;
+}
+html body main :is([class*=_noteKindTabs_], [class*=_subTabs_]) > button:not(#_, #_ #_, #_ #_ #_):is([aria-selected=true], [aria-pressed=true]) {
+  border-color: var(--edge-hover) !important;
+  background: #e0f1e7 !important;
+}
+html body main :is([class*=_noteKindTabs_], [class*=_subTabs_]) > button:not(#_, #_ #_, #_ #_ #_):is([aria-selected=true], [aria-pressed=true]):hover {
+  background: #d4eade !important;
+}
+html body main :is([class*=_noteKindTabs_], [class*=_subTabs_]) > :is([data-tab-line], span:empty) { display: none !important; }
+html body main [class*=_workspace_] [class*=_wrap_]:not(#_, article *) { --topic-pill-h: 40px !important; }
+
+/* 46. "Write a note" is a white box like the search boxes; no line sliding
+   across on hover. */
+html body main [class*=_capture_] button[class*=_trigger_]:not(#_, #_ #_) {
+  min-height: 52px !important;
+  padding: 12px 16px !important;
+  border: 1.5px solid var(--edge) !important;
+  border-radius: 10px !important;
+  background: var(--control) !important;
+  transition: border-color .28s var(--ease-soft) !important;
+}
+html body main [class*=_capture_] button[class*=_trigger_]:not(#_, #_ #_)::after { display: none !important; }
+html body main [class*=_capture_] button[class*=_trigger_]:not(#_, #_ #_):is(:hover, :focus-visible) {
+  border-color: var(--edge-hover) !important;
+  background: var(--control) !important;
+}
+html body main [class*=_capture_] button[class*=_trigger_]:not(#_, #_ #_):focus-visible {
+  box-shadow: inset 0 0 0 1px var(--edge-hover) !important;
+}
+html body main [class*=_capture_] form:not(#_) { border: 1.5px solid var(--edge) !important; }
+
+/* 47. My Space empty pages: same title size and spacing on all of them. A
+   circle looks smaller than a square, so the video icon is a bit bigger. */
+html body main [class*=_workspace_] [class*=_empty_]:has(> svg):not(#_) > svg {
+  width: 64px !important;
+  height: 64px !important;
+  margin: 0 !important;
+}
+html body main [class*=_workspace_] [class*=_empty_]:has(> svg):not(#_) > svg[data-icon=video]:not(#_) {
+  width: 72px !important;
+  height: 72px !important;
+}
+html body main [class*=_workspace_] [class*=_empty_]:has(> svg):not(#_) { gap: 0 !important; }
+html body main [class*=_workspace_] [class*=_empty_]:has(> svg):not(#_) > h2:not(#_) {
+  margin: 18px 0 10px !important;
+  font-size: calc(28px * var(--foundation-font-scale, 1)) !important;
+  line-height: 1.25 !important;
+}
+html body main [class*=_workspace_] [class*=_empty_]:has(> svg):not(#_) > p:not(#_) {
+  max-width: 44ch !important;
+  margin: 0 auto !important;
+  font-size: calc(16px * var(--foundation-font-scale, 1)) !important;
+  line-height: 1.6 !important;
+}
+html body main [class*=_workspace_] [class*=_empty_]:has(> svg):not(#_) > button:not(#_) { margin-top: 28px !important; }
+
+/* 48. Phone and tablet: the page name at the top (My Space, eLibrary ...)
+   was 22px, smaller than titles further down the page. */
+@media (max-width: 900px) {
+  html body [class*=_pageName_]:not(#_, #_ #_),
+  html body [class*=_pageName_]:not(#_, #_ #_) > span {
+    font-size: calc(28px * var(--foundation-font-scale, 1)) !important;
+    line-height: 1.2 !important;
+  }
+}
+@media (max-width: 380px) {
+  html body [class*=_pageName_]:not(#_, #_ #_),
+  html body [class*=_pageName_]:not(#_, #_ #_) > span {
+    font-size: calc(24px * var(--foundation-font-scale, 1)) !important;
+  }
+}
+
+/* 49. Phone and tablet: the menu button gets the same edge as the other
+   round buttons at the top. */
+html body [class*=_brand_] > [class*=_hamburger_]:not(#_, #_ #_) {
+  border: 1.5px solid var(--edge) !important;
+  background-color: var(--control) !important;
+  transition: border-color .28s var(--ease-soft), background-color .28s var(--ease-soft) !important;
+}
+html body [class*=_brand_]:is(:hover, :focus-visible) > [class*=_hamburger_]:not(#_, #_ #_) {
+  border-color: var(--edge-hover) !important;
+  background-color: #eff7f2 !important;
+}
+@media (max-width: 900px) {
+  html body [class*=_floatingBrand_] [class*=_hamburger_]:not(#_) { top: 2px !important; position: relative !important; }
+}
+
+/* 50. Phone and tablet: the "All books" menu gets the mint edge too. */
+html body main details[class*=_mobileSeries_] > summary:not(#_) {
+  border: 1.5px solid var(--edge) !important;
+  background-color: var(--control) !important;
+}
+html body main details[class*=_mobileSeries_] > summary:not(#_):hover {
+  border-color: var(--edge-hover) !important;
+  background-color: #eff7f2 !important;
+}
+
+/* 51. Small buttons where one is always picked (Match Words, filters, the
+   list/shelf switch): filled = picked, thin outline = pointing at it. The
+   sidebar and single buttons keep the light fill when you point. */
+html body :is([class*=_mode_], [class*=_layoutToggle_] button,
+  [class*=_noteKindTabs_] > button, [class*=_subTabs_] > button,
+  [class*=_workspace_] [class*=_pill_]):not(article *):not([aria-pressed=true],
+  [aria-selected=true], [aria-checked=true], :disabled):not(#_ #_ #_ #_):hover {
+  background: transparent !important;
+  border-color: #7fc2a6 !important;
+  box-shadow: inset 0 0 0 1.5px #7fc2a6 !important;
+}
+html body main :is([class*=_layoutToggle_] button, [class*=_noteKindTabs_] > button,
+  [class*=_subTabs_] > button, [class*=_workspace_] [class*=_pill_]):not(article *):not([aria-pressed=true],
+  [aria-selected=true], [aria-checked=true], :disabled):not(#_ #_ #_ #_):hover {
+  background: var(--control) !important;
+}
+html body :is([class*=_mode_], [class*=_layoutToggle_] button,
+  [class*=_noteKindTabs_] > button, [class*=_subTabs_] > button):not(#_ #_ #_ #_) {
+  transition: background-color .28s var(--ease-soft), border-color .28s var(--ease-soft),
+    color .28s var(--ease-soft), box-shadow .28s var(--ease-soft) !important;
+}
+/* The filters already have a 1px border, so they need less. */
+html body main :is([class*=_noteKindTabs_] > button, [class*=_subTabs_] > button,
+  [class*=_workspace_] [class*=_pill_]):not(article *):not([aria-pressed=true],
+  [aria-selected=true], :disabled):not(#_ #_ #_ #_ #_):hover {
+  box-shadow: inset 0 0 0 .5px #7fc2a6 !important;
+}
+/* The list/shelf switch: the outline follows its round ends. */
+html body main [class*=_layoutToggle_] button:not(#_ #_):first-of-type { border-radius: 99px 0 0 99px !important; }
+html body main [class*=_layoutToggle_] button:not(#_ #_):last-of-type { border-radius: 0 99px 99px 0 !important; }
+
+/* 52. Knowledge Bank cards: the bookmark button always shows. It used to
+   appear only when you pointed at the card. */
+html body main [class*=_card_] [class*=_bookmarkToggle_]:not(#_) { opacity: 1 !important; }
+
+/* 53. Settings, profile and sidebar menus open as one piece: a short fade
+   and an 8px slide. Before, the panel came from the left while its rows came
+   from the right, each with its own delay, and some rows didn't move. */
+html body :is([class*=_layer_], [class*=_subpanel_]) :is([class*=_intro_],
+  [class*=_options_] > [class*=_row_], [class*=_submenuBody_], [class*=_slot_],
+  [class*=_slotAnimate_], [class*=_themes_] > [class*=_theme_], [class*=_submenuContent_],
+  [class*=_statRow_], [class*=_usageRow_], [class*=_identity_], [class*=_signOut_]):not(#_),
+html body [class*=_menuContent_]:not(#_) :is([class*=_navScroll_], [class*=_navItem_],
+  [class*=_history_] h2, [class*=_recentList_] > *, [class*=_recentsSlot_], [class*=_profileRow_]) {
+  animation: none !important;
+}
+@media (min-width: 901px) {
+  html body [class*=_sidebar_] :is([class*=_layer_], [class*=_subpanel_]):not(#_) {
+    transform: translateX(-8px) !important;
+    transition: opacity .16s ease, transform .16s ease, visibility 0s linear .16s !important;
+  }
+  html body [class*=_sidebar_] :is([class*=_layer_][class*=_open_], [class*=_subpanel_][class*=_subOpen_]):not(#_) {
+    transform: none !important;
+    transition: opacity .2s var(--ease-soft), transform .2s var(--ease-soft), visibility 0s !important;
+  }
+  html body [class*=_menuContent_][inert]:not(#_) { transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body [class*=_sidebar_] :is([class*=_layer_], [class*=_subpanel_]):not(#_, #_ #_) { transform: none !important; transition: none !important; }
+}
+
+/* 54. One white for every box and button: halfway between the old see-through
+   35% and pure white. Pop-up menus, the book page and covers stay solid,
+   because they sit on top of other text. */
+html body main :is([class*=_advancedToggle_], [class*=_groupCard_], [class*=_bookmarkButton_],
+  [class*=_sectionActionButton_], [class*=_cardStage_] > [class*=_edgeNav_]):not(#_):not(:hover, [aria-expanded=true], [aria-pressed=true]) {
+  background-color: var(--control) !important;
+}
+html body main [class*=_layoutToggle_] button:not([aria-pressed=true], [aria-checked=true]):not(#_ #_ #_ #_ #_) {
+  background: transparent !important;
+}
+/* Big empty boxes look brighter than small buttons in the same white, so the
+   search boxes and Continue reading cards are a little softer. */
+html[data-theme=light] body main :is(label[class*=_search_], [class*=_queryBox_], form[class*=_composer_],
+  [class*=_card_]:has(> [class*=_resume_])) {
+  --control: rgb(255 255 255 / 50%);
+}
+html[data-theme=light] body main :is(label[class*=_search_], [class*=_queryBox_], form[class*=_composer_]) button {
+  --control: rgb(255 255 255 / 68%);
+}
+
+/* 55. The Timeline: pick a time frame, then a year, instead of one page
+   about 140 screens long. Events sit two across, like their own last two
+   time frames, so no half is empty. Text is 14px and up, left-aligned.
+   Needs code: [data-tl-strip], [data-tl-year] and [data-tl-grid]. */
+html body main [class*=_page_]:has([data-tl-strip]) > [class*=_heroCard_]:not(#_, #_ #_) {
+  padding: 8px 0 4px !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+html body main [class*=_page_]:has([data-tl-strip]) > [class*=_heroCard_] > :is([class*=_heroSymbols_], [class*=_heroTitle_], [class*=_heroStatsRow_]):not(#_, #_ #_) { display: none !important; }
+html body main [class*=_page_]:has([data-tl-strip]) [class*=_heroSubtitle_]:not(#_, #_ #_) {
+  max-width: 75ch !important;
+  text-align: left !important;
+}
+html body main [class*=_page_]:has([data-tl-strip]) [class*=_yearsTriggerWrap_]:not(#_, #_ #_) { display: none !important; }
+html body main [class*=_page_]:has([data-tl-strip]) [class*=_floatingToolbar_]:not(#_, #_ #_) { top: 16px !important; }
+html body main [data-tl-strip] {
+  position: sticky;
+  top: 0;
+  z-index: 24;
+  display: flex;
+  gap: 8px;
+  margin-inline: -12px;
+  padding: 16px 72px 12px 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--edge);
+  background: var(--canvas);
+}
+html body main [data-tl-strip] > button {
+  flex: none;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--edge);
+  border-radius: 999px;
+  background: var(--control);
+  color: var(--action);
+  font: 500 calc(16px * var(--foundation-font-scale, 1))/1.3 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color .28s var(--ease-soft), background-color .28s var(--ease-soft);
+}
+html body main [data-tl-strip] > button:hover { border-color: #7fc2a6; }
+html body main [data-tl-strip] > button[aria-pressed=true] {
+  border-color: var(--edge-hover);
+  background: #e0f1e7;
+}
+html body main [data-tl-strip] > button:focus-visible,
+html body main [data-tl-toggle]:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+html body main [class*=_timelineContainer_]:has([data-tl-year]):not(#_, #_ #_) { margin-top: 24px !important; }
+html body main [class*=_timelineContainer_] > section[data-tl-off] { display: none !important; }
+html body main [class*=_timelineContainer_] section:has([data-tl-year]):not(#_, #_ #_) { gap: 16px !important; }
+html body main [class*=_timelineContainer_] section:has([data-tl-year]) > [class*=_eraHeader_]:not(#_, #_ #_) {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  text-align: left !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+html body main [class*=_timelineContainer_] section:has([data-tl-year]) [class*=_eraYearsPill_]:not(#_, #_ #_) { display: none !important; }
+html body main [class*=_timelineContainer_] [class*=_eraAlbumBtn_]:not(#_, #_ #_) {
+  min-height: 40px !important;
+  padding: 6px 14px !important;
+  border: 1.5px solid var(--edge) !important;
+  background: var(--control) !important;
+}
+html body main [class*=_timelineContainer_] [data-tl-year] { border-bottom: 1px solid var(--edge); }
+html body main [class*=_timelineContainer_] [data-tl-toggle] {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: 400 calc(21px * var(--foundation-font-scale, 1))/1.3 var(--font-heading, Georgia, serif);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .28s var(--ease-soft);
+}
+html body main [class*=_timelineContainer_] [data-tl-toggle]:hover { background: #eff7f2; }
+html body main [class*=_timelineContainer_] [data-tl-toggle] > span { color: var(--ink-muted); font: 400 calc(16px * var(--foundation-font-scale, 1))/1.3 var(--font-ui); }
+html body main [class*=_timelineContainer_] [data-tl-toggle] > svg { margin-left: auto; color: var(--action); transition: transform .28s var(--ease-soft); }
+html body main [class*=_timelineContainer_] [data-tl-toggle][aria-expanded=true] > svg { transform: rotate(180deg); }
+html body main [class*=_timelineContainer_] [data-tl-grid] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  padding: 8px 0 24px;
+}
+html body main [class*=_timelineContainer_] [data-tl-grid][hidden] { display: none; }
+html body main [class*=_timelineContainer_] [data-tl-grid] > p { grid-column: 1 / -1; margin: 0; color: var(--ink-muted); font-size: 16px; }
+html body main [class*=_timelineContainer_] [data-tl-grid] > article:not(#_, #_ #_) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-column: auto !important;
+  align-items: stretch !important;
+  content-visibility: visible !important;
+}
+html body main [class*=_timelineContainer_] [data-tl-grid] > article > :not([class*=_milestoneCard_]):not(#_, #_ #_) { display: none !important; }
+html body main [class*=_timelineContainer_] [data-tl-grid] [class*=_milestoneCard_]:not(#_, #_ #_) {
+  grid-area: 1 / 1 !important;
+  width: auto !important;
+  margin: 0 !important;
+}
+html body main [class*=_timelineContainer_] [data-tl-grid] [class*=_milestoneCard_]:not(#_, #_ #_)::before {
+  border-color: var(--edge) !important;
+  background: var(--control) !important;
+}
+html body main [class*=_timelineContainer_] [data-tl-grid] [class*=_milestoneCard_]:not(#_, #_ #_):hover::before {
+  border-color: var(--edge-hover) !important;
+  background: #eff7f2 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+html body main [class*=_timelineContainer_] [data-tl-grid] [class*=_milestoneCard_][data-portrait-aside=true] [class*=_cardBody_]:not(#_, #_ #_) { grid-template-columns: minmax(0, 1fr) 156px !important; }
+html body main [class*=_timelineContainer_] [data-tl-grid] [class*=_cardPortraitAside_]:not(#_, #_ #_) { order: 0 !important; }
+html body main [class*=_timelineContainer_] [data-tl-grid] [class*=_cardFooter_]:not(#_, #_ #_) { margin-top: auto !important; padding-top: 12px !important; }
+html body main [class*=_timelineContainer_] [data-tl-grid] [class*=_cardTitle_]:not(#_, #_ #_) { font-size: calc(19px * var(--foundation-font-scale, 1)) !important; }
+html body main [class*=_timelineContainer_] [data-tl-grid] [class*=_cardDesc_]:not(#_, #_ #_) {
+  font-size: calc(17px * var(--foundation-font-scale, 1)) !important;
+  text-align: left !important;
+  hyphens: manual !important;
+}
+html body main [class*=_timelineContainer_] [data-tl-grid] :is([class*=_saveNoteBtn_], [class*=_askEventBtn_]):not(#_, #_ #_) {
+  min-height: 40px !important;
+  padding: 6px 14px !important;
+  border: 1.5px solid var(--edge) !important;
+  background: var(--control) !important;
+  color: var(--action) !important;
+  font-size: calc(15px * var(--foundation-font-scale, 1)) !important;
+}
+html body main [class*=_timelineContainer_] [data-tl-grid] :is([class*=_saveNoteBtn_], [class*=_askEventBtn_]):not(#_, #_ #_):hover { border-color: #7fc2a6 !important; }
+@media (max-width: 1100px) {
+  html body main [class*=_timelineContainer_] [data-tl-grid] { grid-template-columns: minmax(0, 1fr); }
+}
+/* Phones: the logo stays at the top, so the row of years stops under it. */
+@media (max-width: 900px) {
+  html body main [data-tl-strip] { top: 64px; padding-block: 8px; }
+  html body main [class*=_catalogueWorkspace_]:has([data-tl-strip])::before {
+    content: '';
+    position: sticky;
+    top: 0;
+    z-index: 24;
+    display: block;
+    height: 65px;
+    margin: -65px -12px 0;
+    background: var(--canvas);
+    pointer-events: none;
+  }
+}
+
+/* 56. Buttons that stay on screen while you scroll sit on a solid strip, so
+   the page slides under them instead of showing through. They still shrink. */
+@media (min-width: 901px) {
+  html body main [class*=_browse_]:has(> [class*=_myBookmarks_][data-compact=true]) { position: relative !important; }
+  html body main [class*=_browse_]:has(> [class*=_myBookmarks_][data-compact=true])::before,
+  html body main [class*=_catalogueWorkspace_]:has(:is([class*=_headerActions_], [class*=_myBookmarks_])[data-compact=true])::before {
+    content: '';
+    position: sticky;
+    top: 0;
+    z-index: 24;
+    display: block;
+    height: 76px;
+    margin: 0 -24px -76px;
+    border-bottom: 1px solid var(--edge);
+    background: var(--canvas);
+    pointer-events: none;
+  }
+  /* The shelf scrolls inside the page, so its strip lies on top of it. */
+  html body main [class*=_browse_]:has(> [class*=_myBookmarks_][data-compact=true])::before {
+    position: absolute;
+    inset: 0 -24px auto;
+    margin: 0;
+  }
+}
+
+/* 57. Cards and other big boxes share one edge: as thick as the buttons', but
+   softer, because a big outline looks stronger. Pointing at one brings the
+   full green back. */
+html body main :is([class*=_card_]:has(> [class*=_resume_]), article[class*=_card_], article[class*=_videoCard_],
+  article[class*=_channel_], article[class*=_groupCard_], [class*=_personCard_], [class*=_sponsorsCard_],
+  [class*=_creditsCard_], [class*=_creditItem_]):not(#_ #_ #_) {
+  border: 1.5px solid var(--edge-soft) !important;
+}
+html body main :is([class*=_card_]:has(> [class*=_resume_]), article[class*=_card_], article[class*=_videoCard_],
+  article[class*=_channel_], article[class*=_groupCard_], [class*=_personCard_], [class*=_sponsorsCard_],
+  [class*=_creditsCard_], [class*=_creditItem_]):not(#_ #_ #_):hover {
+  border-color: var(--edge) !important;
+}
+html body main [class*=_milestoneCard_]:not(#_ #_ #_)::before { border: 1.5px solid var(--edge-soft) !important; }
+html body main [class*=_milestoneCard_]:not(#_ #_ #_):hover::before { border-color: var(--edge) !important; }
