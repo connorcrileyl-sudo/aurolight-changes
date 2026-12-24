@@ -6,7 +6,7 @@
 
 ### Fix it once, for every page
 - Kind: **Most important**
-- The other changes fix the pages you have now. But every new page can drift again, because your AI has no list to follow. A design system is that list: your sizes, colours, buttons and cards. Your AI reads it first, so new pages match from the start, and you change a thing once instead of on every page. Your AI can help you make one.
+- The other changes fix the pages you have now. But every new page can drift again, because your AI has no list to follow. A design system is that list: your sizes, colours, buttons and cards. Your AI reads it first, so new pages match from the start, and you change a thing once instead of on every page. It also keeps the social posts you make with AI looking like AuroLight. Your AI can help you make one.
 - How: see `FOR-AI.md`
 
 ## Your call

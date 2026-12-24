@@ -12,6 +12,7 @@ A design system is that list: your sizes, colours, buttons and cards.
 - Your AI reads it first, so new pages match from the start.
 - You change a thing once, instead of on every page.
 - You stop fixing the same small problems again and again.
+- Social posts you make with AI match too: same colours, fonts and feel.
 
 There isn’t one in here. It should be yours, and your AI can help you make it.
 

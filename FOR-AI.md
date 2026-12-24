@@ -22,7 +22,10 @@ Read `CHANGES.md` for every suggestion and why, and `changes.css` for values.
    (button, card, search box, tabs, menu, empty page).
 5. **Point your own instructions file at it** (for example AGENTS.md or
    CLAUDE.md), so every new page or card starts from it.
-6. **Move pages over one at a time,** on a branch, checking computer, tablet
+6. **Make it work for social posts too.** The team also makes posts with AI, so
+   add a short part with the colours, fonts, logo use, picture style and tone,
+   written so it can be pasted into an image or text tool.
+7. **Move pages over one at a time,** on a branch, checking computer, tablet
    and phone each time.
 
 `changes.css` was laid over the live site, so it matches built class names
