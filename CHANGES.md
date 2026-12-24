@@ -5,9 +5,9 @@
 ## The main fix: make a design system
 
 ### One short list for every page
-- Kind: Most important
-- Right now the same thing looks different from page to page. A design system is one list of sizes, colours, buttons and cards that your AI reads before it makes anything. I have not made one. It should be yours, and your AI can help you make it.
-- No CSS here, this one needs a decision, code or image changes
+- Kind: **Most important**
+- Right now the same thing looks different from page to page. A design system is a short list of your sizes, colours, buttons and cards. Your AI reads it before it makes a new page, so everything matches. Your AI can help you make one.
+- How: see `FOR-AI.md`
 
 ## Your call
 

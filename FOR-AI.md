@@ -1,6 +1,8 @@
 # For the AI working on AuroLight
 
-There is no design system yet. Your job is to help the team make their own.
+**The most important thing here is a design system.** There is none yet. Your
+job is to help the team make their own. The other changes come after that.
+
 Read `CHANGES.md` for every suggestion and why, and `changes.css` for values.
 
 ## Your job
