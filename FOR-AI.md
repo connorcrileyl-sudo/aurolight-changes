@@ -9,6 +9,7 @@ Read these first:
 
 - `CSS-ISSUES.md`: general problems to look for
 - `CHANGES.md`: every suggestion and why
+- `NEEDS-CODE.md`: the parts CSS can’t do, like the one-click sidebar
 - `changes.css`: the exact values
 
 Everything here is for light mode only. Dark mode was not touched or checked, so

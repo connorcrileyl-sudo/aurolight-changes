@@ -10,6 +10,8 @@ copies your answers so you can paste them into your AI.
 
 New suggestions will be added here, newest first.
 
+- **24 December 2026:** [changes that need code](NEEDS-CODE.md). CSS alone
+  can’t do these, like opening the sidebar in one click with no pin.
 - **24 December 2026:** [side space on wide windows](CHANGES.md#side-space-on-wide-windows)
   (only here, not on the before and after page), a few diagrams, and
   [how these were decided](#how-these-were-decided).
@@ -45,7 +47,7 @@ flowchart LR
 
 Open your AI in the AuroLight code and paste this:
 
-> Read FOR-AI.md, CSS-ISSUES.md, CHANGES.md and changes.css in
+> Read FOR-AI.md, CSS-ISSUES.md, CHANGES.md, NEEDS-CODE.md and changes.css in
 > https://github.com/connorcrileyl-sudo/aurolight-changes
 > Then look through our code and help us make our own design system. Show us a
 > short plan before you change anything.
@@ -57,6 +59,7 @@ Open your AI in the AuroLight code and paste this:
 | [FOR-AI.md](FOR-AI.md) | Basic steps for your AI, and why things were changed |
 | [CSS-ISSUES.md](CSS-ISSUES.md) | General problems, like small text, too many sizes and heavy logos |
 | [CHANGES.md](CHANGES.md) | Every suggested change and the reason |
+| [NEEDS-CODE.md](NEEDS-CODE.md) | The parts CSS can’t do, and how to do them |
 | [changes.css](changes.css) | The exact sizes and colours |
 
 Nothing on your real site was touched. Take what you like and skip the rest.

@@ -81,7 +81,7 @@ mode only.
 ### Open and close the sidebar in one click
 - Kind: Ease of use
 - On desktop the button was a hamburger, then a pin, then close. The pin is gone and the icon is now a sidebar. One click opens it, one click closes it.
-- CSS sections: 10, 20
+- CSS sections: 10, 20 (icons only). **The one click needs code:** see `NEEDS-CODE.md`
 
 ### Settings menu: opens as one piece
 - Kind: Ease of use
@@ -96,7 +96,7 @@ mode only.
 ### eLibrary in the sidebar takes you back
 - Kind: Ease of use
 - Inside a book, clicking eLibrary did nothing. Some people go to the menu instead of the back arrow, so it’s good to have both.
-- No CSS here, this one needs a decision, code or image changes
+- Needs code: see `NEEDS-CODE.md`
 
 ### A logo that is easier to read
 - Kind: Ease of use
@@ -115,7 +115,7 @@ mode only.
 - Kind: Ease of use
 - It was one page about 140 screens long, with small text and half of most rows empty. Now you pick a time frame, then a year. The text is bigger and events sit side by side.
 - Note: Your last two time frames already show events side by side. I used that for all of them.
-- CSS sections: 55. It also needs small code changes, explained there.
+- CSS sections: 55. It also needs small code changes: see `NEEDS-CODE.md`.
 
 ### Top buttons that don’t cover the page
 - Kind: Ease of use
@@ -166,7 +166,7 @@ mode only.
 ### Text sizes: one set, slightly large
 - Kind: UI standard
 - The CSS has 28 text sizes, and about half of the settings are under 14px. I made one short list, a little bigger for older readers.
-- CSS sections: 26, 33
+- CSS sections: 26, 33, for some of the text. The full list of sizes is in `NEEDS-CODE.md`
 
 ### Reading: shorter lines
 - Kind: UI standard
@@ -181,7 +181,7 @@ mode only.
 ### Daily Inspiration: smoother change between quotes
 - Kind: Ease of use
 - When you went to another day, the quote card went blank and jumped sideways. Now the next card fades in.
-- No CSS here, this one needs a decision, code or image changes
+- Needs code: see `NEEDS-CODE.md`
 
 ## Phone and tablet
 
