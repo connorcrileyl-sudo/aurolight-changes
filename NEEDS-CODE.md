@@ -55,6 +55,13 @@ Sizes under 9px or over 32px were left alone.
   page for a moment. Look for `toBlob`. Make the file only when someone
   shares or saves, or at least wait until the card has settled.
 
+## Daily Inspiration: words you can read on a phone
+
+- CSS section 40 makes the card taller and puts the quote on it as real text.
+- **It also needs:** `--daily-art` set to the picture the reader picked, a
+  light text colour on the dark pictures, and `inert` removed from the quote
+  on phones.
+
 ## The Timeline
 
 - Picking a time frame and then a year needs new parts on the page. CSS

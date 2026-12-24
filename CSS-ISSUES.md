@@ -84,11 +84,11 @@ They are PNG pictures, far bigger than the size they show at:
 
 That is 870 KB, and it could be about 22 KB.
 
-**Fix:** use SVG where the original artwork exists. It stays sharp at any size,
-and the design system and social posts can use the same file. These symbols
-have a set shape and meaning, so use the original artwork and don’t let an AI
-redraw or trace them. If there is no SVG, use a WebP about three times the
-size it shows at, and keep a big copy for social posts.
+**Fix:** use SVG. It stays sharp at any size, and the design system and social
+posts can use the same file. The original artwork is best. If you don’t have
+it, there are redrawn SVGs in [logos/](logos/README.md). The symbols have a set
+shape and meaning, so have someone who knows them check those first. A WebP
+about three times the size it shows at is also fine.
 
 ## 9. Small pictures sent at full size
 

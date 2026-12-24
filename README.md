@@ -10,6 +10,10 @@ copies your answers so you can paste them into your AI.
 
 New suggestions will be added here, newest first.
 
+- **24 December 2026:** [your logos as SVG](logos/README.md), with two versions
+  of Olier to pick from.
+- **24 December 2026:** [every change in one list](ALL-CHANGES.md), small ones
+  included, for your AI.
 - **24 December 2026:** [changes that need code](NEEDS-CODE.md). CSS alone
   can’t do these, like opening the sidebar in one click with no pin.
 - **24 December 2026:** [side space on wide windows](CHANGES.md#side-space-on-wide-windows)
@@ -47,7 +51,8 @@ flowchart LR
 
 Open your AI in the AuroLight code and paste this:
 
-> Read FOR-AI.md, CSS-ISSUES.md, CHANGES.md, NEEDS-CODE.md and changes.css in
+> Read FOR-AI.md, CSS-ISSUES.md, ALL-CHANGES.md, CHANGES.md, NEEDS-CODE.md and
+> changes.css in
 > https://github.com/connorcrileyl-sudo/aurolight-changes
 > Then look through our code and help us make our own design system. Show us a
 > short plan before you change anything.
@@ -59,8 +64,10 @@ Open your AI in the AuroLight code and paste this:
 | [FOR-AI.md](FOR-AI.md) | Basic steps for your AI, and why things were changed |
 | [CSS-ISSUES.md](CSS-ISSUES.md) | General problems, like small text, too many sizes and heavy logos |
 | [CHANGES.md](CHANGES.md) | Every suggested change and the reason |
+| [ALL-CHANGES.md](ALL-CHANGES.md) | Every change in one list, small ones included |
 | [NEEDS-CODE.md](NEEDS-CODE.md) | The parts CSS can’t do, and how to do them |
 | [changes.css](changes.css) | The exact sizes and colours |
+| [logos/](logos/README.md) | Your four logos as SVG |
 
 Nothing on your real site was touched. Take what you like and skip the rest.
 Everything here is for light mode. Dark mode was not touched.

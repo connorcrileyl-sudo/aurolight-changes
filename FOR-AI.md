@@ -9,6 +9,7 @@ Read these first:
 
 - `CSS-ISSUES.md`: general problems to look for
 - `CHANGES.md`: every suggestion and why
+- `ALL-CHANGES.md`: every change in one list, small ones included
 - `NEEDS-CODE.md`: the parts CSS can’t do, like the one-click sidebar
 - `changes.css`: the exact values
 

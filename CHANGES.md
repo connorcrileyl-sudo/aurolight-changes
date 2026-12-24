@@ -206,4 +206,4 @@ mode only.
 - **The dot on the menu button:** It means unread news, but nothing says so.
 - **Clicking a video card:** In Knowledge Bank you can click anywhere on a card. In My Space, clicking the blank part of a video card does nothing.
 - **Dark mode:** It turns on by itself when someone’s phone or computer is in dark mode. Nothing here touches dark mode. All of this is for light mode.
-- **Heavy logo files:** The four logos and symbols are PNG pictures, 870 KB together, but show at 56px wide or less. As SVG they would be tiny and sharp at any size. Use the original artwork, please don’t let AI redraw them. Details are in `CSS-ISSUES.md`.
+- **Heavy logo files:** The four logos and symbols are PNG pictures, 870 KB together, but show at 56px wide or less. As SVG they would be tiny and sharp at any size. Redrawn SVGs, with two versions of Olier to pick from, are in `logos/`. Use your original artwork if you have it, and check the symbols first.
