@@ -99,6 +99,25 @@ backgrounds are up to 329 KB each.
 sharp screens), and give each type a limit. For example, 20 KB for a small
 round picture and 150 KB for a big background.
 
+## 10. Keep a clear outline for the Tab key
+
+In `changes.css`, sections 3, 6 and 24 give the search box, books and logo a
+soft glow or a very pale green outline. That is fine for the mouse, but may be
+too faint for people who move with the Tab key.
+
+**Fix:** keep the soft look on hover, and add one clear outline for the
+keyboard:
+
+```css
+:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+```
+
+If you use those three sections, remove their own outline styles for
+`:focus-visible`, or they will win over this one.
+
 ## What is already good
 
 - The code is light: about 140 KB is sent when the site first opens.
