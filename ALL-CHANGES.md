@@ -168,3 +168,5 @@ choices, so check `CHANGES.md` before using them.
 - The blank part of a My Space video card does nothing when clicked
 - Small channel pictures and daily backgrounds are sent bigger than needed
 - Dark mode was not touched or checked
+- Keyboard use and accessibility were not properly tested (see
+  `CSS-ISSUES.md`, part 10)

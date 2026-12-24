@@ -10,6 +10,9 @@ copies your answers so you can paste them into your AI.
 
 New suggestions will be added here, newest first.
 
+- **24 December 2026:** a note on
+  [keyboard use and accessibility](CSS-ISSUES.md#10-keyboard-use-and-accessibility-not-tested-yet),
+  which still needs testing.
 - **24 December 2026:** [your logos as SVG](logos/README.md), with two versions
   of Olier to pick from.
 - **24 December 2026:** [every change in one list](ALL-CHANGES.md), small ones
