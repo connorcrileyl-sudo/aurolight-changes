@@ -99,23 +99,6 @@ backgrounds are up to 329 KB each.
 sharp screens), and give each type a limit. For example, 20 KB for a small
 round picture and 150 KB for a big background.
 
-## 10. Keyboard use and accessibility: not tested yet
-
-This was not properly checked, so please test it yourselves. After launch is
-fine.
-
-- Use the Tab key on every page. You should always see where you are.
-- Every icon button needs a name for screen readers.
-- Text needs a contrast of 4.5 to 1. Outlines that show where you are need
-  3 to 1.
-- Buttons should be easy to tap on a phone, about 44px.
-
-**Watch out in `changes.css`:** sections 3, 6 and 24 replace the outline on
-the search box, books and logo with something softer. Books and logo use a very
-pale green (`#b7dfcd`), which is probably too faint for keyboard users. Keep the
-soft look for the mouse, and use a strong outline for the keyboard, like
-`outline: 2px solid var(--action)` on `:focus-visible`.
-
 ## What is already good
 
 - The code is light: about 140 KB is sent when the site first opens.
