@@ -6,6 +6,18 @@ Ideas to make AuroLight easier to read and use.
 and keep, discard or comment on each change. At the end, **Copy for your AI**
 copies your answers so you can paste them into your AI.
 
+## What’s new
+
+New suggestions will be added here, newest first.
+
+- **24 December 2026:** [side space on wide windows](CHANGES.md#side-space-on-wide-windows)
+  (only here, not on the before and after page), a few diagrams, and
+  [how these were decided](#how-these-were-decided).
+- **24 December 2026:** logos as SVG, and lighter pictures.
+- **24 December 2026:** softer white on the cream pages, and a note on which
+  differences are on purpose.
+- **24 December 2026:** first version.
+
 ## The long-term fix: a design system
 
 The changes in here fix the pages you have now. But every new page can drift
@@ -19,6 +31,15 @@ A design system is that list: your sizes, colours, buttons and cards.
 - Social posts you make with AI match too: same colours, fonts and feel.
 
 There isn’t one in here. It should be yours, and your AI can help you make it.
+
+```mermaid
+flowchart LR
+  A["Your design system<br/>sizes, colours, buttons, cards"] --> B["Your AI reads it first"]
+  B --> C["New pages"]
+  B --> D["New cards and buttons"]
+  B --> E["Social posts"]
+  C & D & E --> F["Everything looks like AuroLight"]
+```
 
 ## Give this to your AI
 
@@ -41,11 +62,18 @@ Open your AI in the AuroLight code and paste this:
 Nothing on your real site was touched. Take what you like and skip the rest.
 Everything here is for light mode. Dark mode was not touched.
 
-## What’s new
+## How these were decided
 
-New suggestions will be added here, newest first.
+1. Connor went through the live site page by page, as a user and a web
+   designer, and wrote down what felt hard to read, crowded or uneven.
+2. He talked each one through with an AI (Claude), which tried the change on a
+   copy of the page.
+3. They compared before and after, and changed or dropped what didn’t feel
+   right. Many went through several rounds.
+4. Where it could be measured, it was: text sizes, contrast, line length,
+   overlaps and file sizes, at computer and phone widths.
+5. Each change was marked as a UI standard, ease of use, your call, or just
+   taste, so you can see which ones matter most.
 
-- **24 December 2026:** logos as SVG, and lighter pictures.
-- **24 December 2026:** softer white on the cream pages, and a note on which
-  differences are on purpose.
-- **24 December 2026:** first version.
+It was not tested with AuroLight’s own readers, and nobody saw your code. You
+know both better, so your view comes first.

@@ -71,6 +71,7 @@ first. The exact values are in `changes.css`.
 - One speed for everything that moves, and nothing that grows or jumps.
 - Text people can read over the sky picture: contrast of 4.5 to 1 or more.
 - Lines of about 80 characters at most, and very long pages split up.
+- One widest size for page content (1360px here), centred, with side space.
 - Check computer, tablet and phone every time.
 
 ### Different on purpose
@@ -91,6 +92,8 @@ are deliberate, so please keep them:
 | Continue reading cards | 50% | same green at 65% |
 | Other cards | 68% | same green at 65% |
 | Pop-up menus | solid | |
+
+![Small things are clearer, big things are softer](diagrams/big-and-small.svg)
 
 Write these down as named levels with a reason, not as one value for all.
 Matching means the same kind of thing looks the same on every page.

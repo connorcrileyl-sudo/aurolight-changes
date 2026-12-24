@@ -30,6 +30,8 @@ different on purpose. They only make pages feel a bit uneven.
 **Fix:** one short list, each size with a name and a job (small print, details,
 buttons, reading, card title, section title, page title).
 
+![28 text sizes now, compared with a short list](diagrams/text-sizes.svg)
+
 ## 3. The same thing has many styles
 
 On 12 pages there were 9 sizes of card title and 9 button heights. Many pages

@@ -153,6 +153,14 @@ mode only.
 - Things were a few pixels off from each other. Now they share one edge.
 - CSS sections: 7, 8, 23, 36
 
+### Side space on wide windows
+- Kind: UI standard
+- On a wide window everything ran from edge to edge, so your eyes had far to travel. Now it stops at 1360px and sits in the middle, like your Search page already does.
+- Note: Smaller windows don’t change. In your code it is one setting: `--catalogue-gutter`.
+- CSS sections: 58
+
+![Edge to edge now, centred with side space after](diagrams/side-space.svg)
+
 ## Reading
 
 ### Text sizes: one set, slightly large

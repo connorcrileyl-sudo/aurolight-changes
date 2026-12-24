@@ -1487,7 +1487,7 @@ html body main [class*=_timelineContainer_] [data-tl-grid] :is([class*=_saveNote
     z-index: 24;
     display: block;
     height: 76px;
-    margin: 0 -24px -76px;
+    margin: 0 calc(-1 * var(--catalogue-gutter)) -76px;
     border-bottom: 1px solid var(--edge);
     background: var(--canvas);
     pointer-events: none;
@@ -1495,7 +1495,7 @@ html body main [class*=_timelineContainer_] [data-tl-grid] :is([class*=_saveNote
   /* The shelf scrolls inside the page, so its strip lies on top of it. */
   html body main [class*=_browse_]:has(> [class*=_myBookmarks_][data-compact=true])::before {
     position: absolute;
-    inset: 0 -24px auto;
+    inset: 0 calc(-1 * var(--catalogue-gutter)) auto;
     margin: 0;
   }
 }
@@ -1515,3 +1515,17 @@ html body main :is([class*=_card_]:has(> [class*=_resume_]), article[class*=_car
 }
 html body main [class*=_milestoneCard_]:not(#_ #_ #_)::before { border: 1.5px solid var(--edge-soft) !important; }
 html body main [class*=_milestoneCard_]:not(#_ #_ #_):hover::before { border-color: var(--edge) !important; }
+
+/* 58. Wide windows: the eLibrary, Knowledge Bank and My Space stop growing at
+   1360px and sit in the middle, like Search and Daily Inspiration already do.
+   Only the site's own side margin setting changes. 284 and 76 are the open and
+   closed sidebar. Below about 1690px (open) nothing changes. */
+@media (min-width: 1200px) {
+  html body [data-workspace] main { --catalogue-gutter: max(24px, calc((100vw - 76px - 1360px) / 2)); }
+  html body [data-workspace][data-sidebar-expanded] main { --catalogue-gutter: max(24px, calc((100vw - 284px - 1360px) / 2)); }
+  /* The top corner buttons line up with the content too. */
+  html body main :is([class*=_browse_] > [class*=_myBookmarks_], [class*=_catalogueWorkspace_] [class*=_headerActions_],
+    [class*=_catalogueWorkspace_] [class*=_myBookmarks_]:not([class*=_headerActions_] *)):not(#_) {
+    right: calc(max(28px, var(--catalogue-gutter)) + var(--assistant-space, 0px)) !important;
+  }
+}
