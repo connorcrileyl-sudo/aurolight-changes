@@ -5,20 +5,27 @@ The other changes only fix today’s pages. Without one shared list to follow,
 new pages will drift apart again. There is none yet, so your job is to help
 the team make their own. The other changes come after that.
 
-Read `CHANGES.md` for every suggestion and why, and `changes.css` for values.
+Read these first:
+
+- `CSS-ISSUES.md`: general problems to look for
+- `CHANGES.md`: every suggestion and why
+- `changes.css`: the exact values
+
+Everything here is for light mode only. Dark mode was not touched or checked, so
+plan it separately.
 
 ## Your job
 
-1. **Read the AuroLight code first.** Do not change anything yet. Find where colours,
-   text sizes, buttons, cards, search boxes, page tabs, menus and page
+1. **Read the AuroLight code first.** Do not change anything yet. Find where
+   colours, text sizes, buttons, cards, search boxes, page tabs, menus and page
    layouts are defined, and list what is repeated or slightly different.
-2. **Compare it with `CHANGES.md`.** It was made from the live
-   website, not from the code, so trust the code when they disagree about
-   what exists. Tell the team about anything that doesn’t fit.
+2. **Compare it with `CSS-ISSUES.md` and `CHANGES.md`.** They were made from
+   the live website, not from the code, so trust the code when they disagree.
+   Tell the team about anything that doesn’t fit.
 3. **Show the team a short plan** and ask which changes they want.
    Nothing here is decided yet.
-4. **Then write the design system in the AuroLight code:** one short rules file, the
-   values as shared variables, and one shared component for each thing
+4. **Then write the design system in the AuroLight code:** one short rules
+   file, the values as shared variables, and one shared component for each thing
    (button, card, search box, tabs, menu, empty page).
 5. **Point your own instructions file at it** (for example AGENTS.md or
    CLAUDE.md), so every new page or card starts from it.
@@ -30,7 +37,8 @@ Read `CHANGES.md` for every suggestion and why, and `changes.css` for values.
 
 `changes.css` was laid over the live site, so it matches built class names
 loosely and uses `!important`. Use it to see the exact values. Don’t paste it
-in. Move the values into the real components.
+in. Move the values into the real components. When two sections set the same
+thing, the later one is right.
 
 ## Who made this
 
@@ -54,8 +62,8 @@ These are suggestions from someone who cares about the work. The team decides.
 
 ## Basic starting points
 
-These are not a design system, only ideas for one. What the
-team wants comes first. The exact values are in `changes.css`.
+These are not a design system, only ideas for one. What the team wants comes
+first. The exact values are in `changes.css`.
 
 - One short list of text sizes, with nothing under 14px.
 - One button, one card, one search box, used on every page.
@@ -63,5 +71,4 @@ team wants comes first. The exact values are in `changes.css`.
 - One speed for everything that moves, and nothing that grows or jumps.
 - Text people can read over the sky picture: contrast of 4.5 to 1 or more.
 - Lines of about 80 characters at most, and very long pages split up.
-- Check computer, tablet, phone and dark mode. These changes only cover light
-  mode.
+- Check computer, tablet and phone every time.

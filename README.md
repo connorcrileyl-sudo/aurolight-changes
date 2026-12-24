@@ -20,7 +20,7 @@ There isn’t one in here. It should be yours, and your AI can help you make it.
 
 Open your AI in the AuroLight code and paste this:
 
-> Read FOR-AI.md, CHANGES.md and changes.css in
+> Read FOR-AI.md, CSS-ISSUES.md, CHANGES.md and changes.css in
 > https://github.com/connorcrileyl-sudo/aurolight-changes
 > Then look through our code and help us make our own design system. Show us a
 > short plan before you change anything.
@@ -30,7 +30,15 @@ Open your AI in the AuroLight code and paste this:
 | File | What it is |
 | --- | --- |
 | [FOR-AI.md](FOR-AI.md) | Basic steps for your AI, and why things were changed |
+| [CSS-ISSUES.md](CSS-ISSUES.md) | General problems, like small text and too many sizes |
 | [CHANGES.md](CHANGES.md) | Every suggested change and the reason |
 | [changes.css](changes.css) | The exact sizes and colours |
 
 Nothing on your real site was touched. Take what you like and skip the rest.
+Everything here is for light mode. Dark mode was not touched.
+
+## What’s new
+
+New suggestions will be added here, newest first.
+
+- **24 December 2026:** first version.

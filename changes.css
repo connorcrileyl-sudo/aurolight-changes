@@ -830,6 +830,8 @@ html body main [class*=_videoSearchOptions_] label:hover { color: var(--action) 
   html body main [class*=_cardTextCol_] > [class*=_cardTitle_]:not(#_) {
     font-size: calc(19px * var(--foundation-font-scale, 1)) !important;
   }
+  /* Room for the bigger titles, so long ones are not cut (was 3 lines). */
+  html body main [class*=_cardButton_] > [class*=_title_]:not(#_) { -webkit-line-clamp: 5 !important; line-clamp: 5 !important; }
   /* Book covers and their columns grow as much as the titles (17 to 19), so
      titles have the same room and don't wrap more. Not in the list view. */
   html body main [class*=_books_]:not(#_):not([class*=_listView_], [class*=_listView_] *) {

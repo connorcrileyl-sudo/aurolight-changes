@@ -1,0 +1,78 @@
+# General issues in the CSS
+
+These are patterns, not single bugs. A design system fixes most of them,
+because each one comes from picking a new number every time.
+
+Counted in the CSS the live site loaded in December 2026 (44 style files). It
+is not the source code, so the AI should check the numbers again there.
+
+| What | Now | A good aim |
+| --- | --- | --- |
+| Text sizes | 28 | 7 or 8 |
+| Text smaller than 14px | about half of all size settings | none |
+| Corner sizes | 19, from 2px to 26px | 3 or 4 |
+| Shadows | 45 | 2 or 3 |
+| Animation speeds | 31 | 3 |
+| Screen widths where the layout changes | 22 | 3 or 4 |
+
+## 1. The text is too small
+
+12px and 13px are the two most used sizes, and some text is 9 to 11px. That is
+hard to read, most of all for older readers and on phones.
+
+**Fix:** nothing under 14px, and 16px or more for reading.
+
+## 2. Too many text sizes
+
+There are sizes like 11.5, 12, 12.5, 13 and 13.5px. Nobody sees these as
+different on purpose. They only make pages feel a bit uneven.
+
+**Fix:** one short list, each size with a name and a job (small print, details,
+buttons, reading, card title, section title, page title).
+
+## 3. The same thing has many styles
+
+On 12 pages there were 9 sizes of card title and 9 button heights. Many pages
+have their own style for a card, a toolbar, a search box or an empty page.
+
+**Fix:** one shared component for each, used everywhere.
+
+## 4. Corners, shadows and speeds are picked one by one
+
+Corners use almost every size from 2 to 10px. There are 45 shadows, and
+animation speeds like .14, .15, .16 and .18 seconds.
+
+**Fix:** a few named values. The site already has `--radius-control` and
+`--radius-panel`. Use them everywhere and do the same for shadows and speeds.
+
+## 5. Too many layout widths
+
+Most of the layout changes at 900px and 600px, which is good. But there are
+about 20 more one-off widths, and things overlap in between. The Knowledge
+Bank buttons covered The Timeline tab, for example.
+
+**Fix:** keep 600 and 900, add one or two for bigger screens, and let things
+wrap by themselves.
+
+## 6. Some things are hard to see over the picture
+
+See-through white buttons and pale edges almost vanish over the sky.
+
+**Fix:** check text and buttons on top of the real background, not on plain
+white. Text needs a contrast of 4.5 to 1.
+
+## 7. Long lines and long pages
+
+Article lines ran up to 150 characters, and the Timeline was about 140 screens.
+Article text is also stretched to both edges, which leaves uneven gaps.
+
+**Fix:** about 80 characters a line, lined up on the left only, and long pages
+split up.
+
+## What is already good
+
+- Shared colours and variables are already there, so a design system has a
+  real start.
+- Text can be made bigger in the settings.
+- Many animations turn off for people who ask for less motion.
+- Most buttons show clearly when you use the keyboard.

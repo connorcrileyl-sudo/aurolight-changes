@@ -1,6 +1,7 @@
 # Every change, and why
 
-“CSS sections” are the numbered parts of `changes.css`.
+“CSS sections” are the numbered parts of `changes.css`. All of this is for light
+mode only.
 
 ## The long-term fix: a design system
 
@@ -48,7 +49,7 @@
 ### A real search box
 - Kind: Ease of use
 - Search was only a line, and it swept across the whole page when you clicked. Now it has a soft white inside, a thin edge and a soft glow.
-- CSS sections: 3, 13.5
+- CSS sections: 3, 13
 
 ### Search and Ask Olier: one box, softer shadow
 - Kind: Ease of use
@@ -114,7 +115,7 @@
 - Kind: Ease of use
 - It was one page about 140 screens long, with small text and half of most rows empty. Now you pick a time frame, then a year. The text is bigger and events sit side by side.
 - Note: Your last two time frames already show events side by side. I used that for all of them.
-- CSS sections: 55
+- CSS sections: 55. It also needs small code changes, explained there.
 
 ### Top buttons that don’t cover the page
 - Kind: Ease of use
@@ -149,17 +150,17 @@
 
 ### Things line up
 - Kind: UI standard
-- Things were a few pixels off from each other. Now they share one edge, shown by the dashed line.
+- Things were a few pixels off from each other. Now they share one edge.
 - CSS sections: 7, 8, 23, 36
 
 ## Reading
 
 ### Text sizes: one set, slightly large
 - Kind: UI standard
-- The site uses 52 text sizes, many of them very small. I made one short list, a little bigger for older readers.
+- The CSS has 28 text sizes, and about half of the settings are under 14px. I made one short list, a little bigger for older readers.
 - CSS sections: 26, 33
 
-## Reading: shorter lines
+### Reading: shorter lines
 - Kind: UI standard
 - Lines ran up to 150 characters in articles and 100 in books, so it was easy to lose your place. Now they are about 80.
 - CSS sections: 42, 43
@@ -196,4 +197,4 @@
 - **The Timeline link:** Its web address opens the main Knowledge Bank page instead.
 - **The dot on the menu button:** It means unread news, but nothing says so.
 - **Clicking a video card:** In Knowledge Bank you can click anywhere on a card. In My Space, clicking the blank part of a video card does nothing.
-- **Dark mode:** It turns on by itself when someone’s phone or computer is in dark mode. These changes don’t cover it yet.
+- **Dark mode:** It turns on by itself when someone’s phone or computer is in dark mode. Nothing here touches dark mode. All of this is for light mode.
