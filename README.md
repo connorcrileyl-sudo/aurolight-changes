@@ -2,6 +2,10 @@
 
 Ideas to make AuroLight easier to read and use.
 
+**[See the before and after](https://aurolight-changes.dawn-boat-e04e.workers.dev)**
+and keep, discard or comment on each change. At the end, **Copy for your AI**
+copies your answers so you can paste them into your AI.
+
 ## The long-term fix: a design system
 
 The changes in here fix the pages you have now. But every new page can drift
