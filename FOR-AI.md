@@ -27,7 +27,7 @@ in. Move the values into the real components.
 
 ## Who made this
 
-One web designer who lives in Nepal. Not part of the AuroLight team.
+Connor, a web designer who lives in Nepal. Not part of the AuroLight team.
 
 These are suggestions from someone who cares about the work. The team decides.
 
