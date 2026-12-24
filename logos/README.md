@@ -13,7 +13,7 @@ edited in Illustrator.
 
 ## Olier: pick one
 
-![The original, the soft version and the clear version](olier-preview.png)
+![The original, the soft version and the clear version](olier-preview.webp)
 
 - **A: soft** ([file](olier-soft.svg)) is closest to the original. The light
   on the leaves fades gently.
@@ -22,7 +22,7 @@ edited in Illustrator.
 
 ## The other three
 
-![Before, after and the differences in red](others-preview.png)
+![Before, after and the differences in red](others-preview.webp)
 
 ## Please check before using them
 
