@@ -1305,6 +1305,12 @@ html[data-theme=light] body main :is(label[class*=_search_], [class*=_queryBox_]
 html[data-theme=light] body main :is(label[class*=_search_], [class*=_queryBox_], form[class*=_composer_]) button {
   --control: rgb(255 255 255 / 68%);
 }
+/* Pages with a plain cream background (Knowledge Bank, My Space): white stands
+   out more there than over the sky, so search, filters and sort are softer. */
+html[data-theme=light] body main:not(:has([class*=_shelfScroll_])) :is(label[class*=_search_],
+  [class*=_filtersGrid_] button[class*=_trigger_], button[class*=_trigger_]):not(#_) {
+  --control: rgb(255 255 255 / 22%);
+}
 
 /* 55. The Timeline: pick a time frame, then a year, instead of one page
    about 140 screens long. Events sit two across, like their own last two
