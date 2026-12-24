@@ -2,11 +2,11 @@
 
 “CSS sections” are the numbered parts of `changes.css`.
 
-## The main fix: make a design system
+## The long-term fix: a design system
 
-### One short list for every page
+### Fix it once, for every page
 - Kind: **Most important**
-- Right now the same thing looks different from page to page. A design system is a short list of your sizes, colours, buttons and cards. Your AI reads it before it makes a new page, so everything matches. Your AI can help you make one.
+- The other changes fix the pages you have now. But every new page can drift again, because your AI has no list to follow. A design system is that list: your sizes, colours, buttons and cards. Your AI reads it first, so new pages match from the start, and you change a thing once instead of on every page. Your AI can help you make one.
 - How: see `FOR-AI.md`
 
 ## Your call

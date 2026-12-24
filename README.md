@@ -1,12 +1,19 @@
 # AuroLight: suggested changes
 
-Ideas to make AuroLight easier to read and use, and to help you make a
-**design system**: one short list of sizes, colours, buttons and cards that
-your AI reads before it makes a new page.
+Ideas to make AuroLight easier to read and use.
 
-That is the main suggestion. Right now the same thing looks different from
-page to page. There is no finished design system here. It should be yours, and
-your AI can help you make it.
+## The long-term fix: a design system
+
+The changes in here fix the pages you have now. But every new page can drift
+again, because your AI has no list to follow.
+
+A design system is that list: your sizes, colours, buttons and cards.
+
+- Your AI reads it first, so new pages match from the start.
+- You change a thing once, instead of on every page.
+- You stop fixing the same small problems again and again.
+
+There isn’t one in here. It should be yours, and your AI can help you make it.
 
 ## Give this to your AI
 

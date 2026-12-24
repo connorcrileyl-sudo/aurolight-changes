@@ -1,7 +1,9 @@
 # For the AI working on AuroLight
 
-**The most important thing here is a design system.** There is none yet. Your
-job is to help the team make their own. The other changes come after that.
+**The most important thing here is a design system. It is the long-term fix.**
+The other changes only fix today’s pages. Without one shared list to follow,
+new pages will drift apart again. There is none yet, so your job is to help
+the team make their own. The other changes come after that.
 
 Read `CHANGES.md` for every suggestion and why, and `changes.css` for values.
 
