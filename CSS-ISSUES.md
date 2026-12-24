@@ -1,4 +1,4 @@
-# General issues in the CSS
+# General issues: CSS and file sizes
 
 These are patterns, not single bugs. A design system fixes most of them,
 because each one comes from picking a new number every time.
@@ -69,8 +69,39 @@ Article text is also stretched to both edges, which leaves uneven gaps.
 **Fix:** about 80 characters a line, lined up on the left only, and long pages
 split up.
 
+## 8. The logos are much heavier than they need to be
+
+They are PNG pictures, far bigger than the size they show at:
+
+| Logo | File now | Real size | Shows at (up to) | Small WebP instead |
+| --- | --- | --- | --- | --- |
+| Olier | 349 KB | 486 x 512 | 24px wide | about 10 KB |
+| The Mother’s symbol | 206 KB | 1166 x 959 | 56px wide | about 2 KB |
+| AuroLight | 189 KB | 512 x 512 | 48px wide | about 10 KB |
+| Sri Aurobindo’s symbol | 126 KB | 1237 x 925 | 56px wide | about 1 KB |
+
+That is 870 KB, and it could be about 22 KB.
+
+**Fix:** use SVG where the original artwork exists. It stays sharp at any size,
+and the design system and social posts can use the same file. These symbols
+have a set shape and meaning, so use the original artwork and don’t let an AI
+redraw or trace them. If there is no SVG, use a WebP about three times the
+size it shows at, and keep a big copy for social posts.
+
+## 9. Small pictures sent at full size
+
+Some channel pictures are 900 x 900 and show at 48px. The Daily Inspiration
+backgrounds are up to 329 KB each.
+
+**Fix:** save each picture near the size it shows at (two or three times, for
+sharp screens), and give each type a limit. For example, 20 KB for a small
+round picture and 150 KB for a big background.
+
 ## What is already good
 
+- The code is light: about 140 KB is sent when the site first opens.
+- Book covers are small, about 9 KB each.
+- Files are saved in the browser, so the second visit is fast.
 - Shared colours and variables are already there, so a design system has a
   real start.
 - Text can be made bigger in the settings.

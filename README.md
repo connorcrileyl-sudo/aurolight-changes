@@ -34,7 +34,7 @@ Open your AI in the AuroLight code and paste this:
 | File | What it is |
 | --- | --- |
 | [FOR-AI.md](FOR-AI.md) | Basic steps for your AI, and why things were changed |
-| [CSS-ISSUES.md](CSS-ISSUES.md) | General problems, like small text and too many sizes |
+| [CSS-ISSUES.md](CSS-ISSUES.md) | General problems, like small text, too many sizes and heavy logos |
 | [CHANGES.md](CHANGES.md) | Every suggested change and the reason |
 | [changes.css](changes.css) | The exact sizes and colours |
 
@@ -45,6 +45,7 @@ Everything here is for light mode. Dark mode was not touched.
 
 New suggestions will be added here, newest first.
 
+- **24 December 2026:** logos as SVG, and lighter pictures.
 - **24 December 2026:** softer white on the cream pages, and a note on which
   differences are on purpose.
 - **24 December 2026:** first version.
